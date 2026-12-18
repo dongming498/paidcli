@@ -1,0 +1,3 @@
+# PaidCLI
+
+Repository initialization.
