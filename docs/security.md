@@ -1,84 +1,84 @@
 # Security and licensing model
 
-This document explains what PaidCLI protects, what it does not, and how to operate it responsibly.
+This document explains what PaidCLI protects, what it does not, and how to operate it responsibly with Creem.
 
-## No secret in the client
+## No API key in the client
 
-The CLI calls Polar's public customer-portal endpoints:
+The CLI calls only Creem's public client license endpoints:
 
-- `POST /v1/customer-portal/license-keys/activate`
-- `POST /v1/customer-portal/license-keys/validate`
-- `POST /v1/customer-portal/license-keys/deactivate`
+- `POST /v1/client/licenses/activate`
+- `POST /v1/client/licenses/validate`
+- `POST /v1/client/licenses/deactivate`
 
-These endpoints require only the license key and your **public** organization ID (and benefit ID for validation). They do not accept or need an access token. PaidCLI never reads, stores, or ships `POLAR_ACCESS_TOKEN` or any webhook secret.
+These endpoints take the license key alone and need no API key. PaidCLI never reads, stores, or ships a Creem secret key (`creem_...` or `creem_test_...`). Its only embedded identifiers are public ones: store ID, product ID, and product checkout link.
 
-Your organization ID and benefit ID are visible in the client. That is expected: they identify which license server and product the key belongs to, not grant access to your Polar account. Never add an organization access token to `src/product.js`, the site, tests, or a distributed archive.
+Creem returns keys only to client calls for products whose **“Let apps check keys without an API key”** switch is on. That switch is managed by the store owner in the Creem dashboard. If it is off, every call gets `404`, so the CLI explains that possibility in its error hint instead of misreporting the problem as a network failure.
 
 ## What the license gate does
 
-- Activates a key on a device and stores the activation ID locally.
+- Activates a key on a device by calling `/activate` with the key and an `instance_name`, then stores Creem's returned instance ID (`lki_...`).
 - Reuses a fresh verification for `validationTtlHours` to avoid unnecessary network calls.
-- Revalidates stale state online with the key, organization ID, benefit ID, activation ID, and activation conditions.
-- Treats a 400, 403, or 404 from validation as "not licensed" and removes the local cache.
-- Falls back to a bounded offline grace window only for network failures, timeouts, HTTP 429, and 5xx responses from Polar.
-- Caps the offline grace window at `lastVerifiedAt + offlineGraceDays`, even if the cache's `offlineUntil` value is edited.
-- Clears the local license on `deactivate`, and releases the activation slot remotely when online.
+- Revalidates stale state online with `{ key, instance_id }`.
+- Grants Pro only when Creem answers `200` **and** `status === "active"`, `instance.status === "active"`, the instance ID matches the stored one, and `product_id` / `store_id` match the configured product.
+- Treats a disabled or expired key, an inactive key, a deactivated instance, a foreign product/store, or a 404 as “not licensed”, removes the local cache, and denies Pro.
+- Falls back to a bounded offline grace window only for network failures, timeouts, HTTP 429, and 5xx responses from Creem.
+- Caps the offline grace window at `lastVerifiedAt + offlineGraceDays`, even if the cache's `offlineUntil` value was edited.
+- Clears the local license on `deactivate`, and releases the device instance remotely when online.
+
+> **Every activation creates a new Creem instance.** Sending another `/activate` with the same key and the same device name consumes another activation slot. The CLI avoids this by refusing to activate again locally while a license is active. Creem's own documentation also recommends storing and reusing the instance ID.
 
 ## What it does not do
 
 PaidCLI is a commercial good-faith gate, not DRM. A determined user with control of their machine can:
 
-- Modify the JS source to skip the check.
-- Edit the local cache or clock.
+- Modify the JavaScript source to skip the check.
+- Edit the local cache or system clock.
 - Extract and share a key until the activation limit is reached.
 - Patch out network validation.
 
-The cache uses per-user file permissions and chmod `0600` where supported, but it is not cryptographically bound to a machine. There is no hardware fingerprint. Client-side licensing cannot be made unbreakable when the entire program runs on the customer's computer.
+The cache uses per-user file permissions and chmod `0600` where supported, but it is not cryptographically bound to a machine. Client-side licensing cannot be made unbreakable when the whole program runs on the customer's computer.
 
 If you need stronger enforcement:
 
 - Put the valuable, server-side part of your product behind your own authenticated API.
-- Use shorter `validationTtlHours` and `offlineGraceDays` for high-value licenses (at the cost of more offline friction).
-- Keep activation limits modest (three devices is a common default) and enable customer self-service deactivation.
-- Rotate leaked keys and revoke abusive customers in Polar.
-- Use Polar's server-side `/v1/license-keys/*` endpoints with an organization access token if your backend needs to check entitlements; never expose that token to clients.
+- Use shorter `validationTtlHours` and `offlineGraceDays` for high-value licenses, accepting more offline friction.
+- Keep activation limits modest (three devices is a common default).
+- Disable or expire leaked keys in Creem; they are rejected at the next online validation.
+- Use Creem's server-side `/v1/licenses/*` endpoints with your secret API key from your backend; never put that key in the client.
+- Remember a deactivated device continues to work from a fresh local cache only until `validationTtlHours` passes (or until the user runs `--refresh`). Use `--refresh` or a shorter TTL when timely revocation matters.
 
 ## Storage and privacy
 
 The license cache is stored at the OS-appropriate per-user config directory (see the README). It contains:
 
-- License key and masked display key
-- Activation ID and device label
-- Organization and benefit IDs
-- Activation conditions
-- Timestamps for activation, last verification, and offline grace end
+- License key and a masked display key
+- Creem instance ID
+- Store ID and product ID
+- Device label and timestamps for activation, last verification, and offline grace end
 
-The CLI does not store customer email addresses, payment data, or Polar access tokens. The license key is stored locally because validation requires it. Treat the config directory as sensitive as any other credential store.
+The CLI does not store customer email addresses, payment data, or Creem API keys. The license key is stored locally because validation requires it. Treat the config directory as sensitive as any other credential store.
 
-The CLI sends the license key, public organization ID, public benefit ID, activation ID, conditions, and (on activation) a device label/hostname to Polar. It sends no repository contents, source code, or usage analytics.
+On activation, the CLI sends the license key, a device label (by default `{ProductName} on {hostname}`), and the public User-Agent to Creem. On validation and deactivation it sends the key and instance ID. It sends no repository contents, source code, or usage analytics.
 
-`upgrade` opens or prints your Polar checkout URL. If `PAIDCLI_NO_BROWSER` is set or `CI` is present, it only prints the URL.
-
-## Activation conditions and product versions
-
-By default, activations carry `{ product: 'paidcli', major: 1 }`. Changing the conditions in a later version does not migrate existing activations: their stored conditions are sent on validation, while new activations use the new conditions. If you intentionally need to invalidate old activations, rotate the license-key benefit or create a new benefit and product version. Document that before doing it.
+`upgrade` opens or prints your Creem checkout URL. If `PAIDCLI_NO_BROWSER` is set or `CI` is present, it only prints the URL.
 
 ## Operational runbook
 
 | Situation | Action |
 | --- | --- |
-| Customer replaced a laptop | Ask them to use **Customer Portal → license key → deactivate** the old device, or deactivate locally on the old machine if they still have it. |
-| Activation limit reached | Release an unused activation in the customer portal, or raise the limit on the benefit. |
-| Key leaked publicly | Disable or rotate the key in Polar. Rotated/revoked keys fail validation at the next online check. |
-| Refund or chargeback | Polar updates the customer's benefits; revoke the grant or disable the key so future online validation fails. Offline installs may remain valid until the grace window ends. |
-| Lost local license | Re-activate on the same device if a slot is available, or free one in the portal first. |
-| Offline user locked out | They need one successful online verification. Use `license status --refresh` after reconnecting. |
+| Customer replaced a laptop | On the old machine, run `license deactivate` if available. If it is lost, disable the old license key in Creem or contact Creem support to manage the instance, then sell/grant another key if needed. |
+| Activation limit reached | The buyer can run `license deactivate` on another device to free a slot. If no device is reachable, disable the key or adjust the product's activation limit in Creem. |
+| Key leaked publicly | Disable or rotate the key in Creem. Disabled keys fail validation at the next online check. |
+| Refund or chargeback | Disable the key in Creem so future online validation fails. Offline installs may remain valid until the grace window ends. |
+| Lost local license | Run `license activate <key>` on that device if a slot is free. |
+| Offline user locked out | They need one successful online verification. Run `license status --refresh` after reconnecting. |
+| Every key returns 404 | Confirm the product's “Let apps check keys without an API key” switch is on in the matching environment, and that the key is from the same test/live environment. |
 
 ## Supply chain and release hygiene
 
 - The kit has zero runtime dependencies. Keep it that way unless you have a specific reason to add one.
-- Do not commit `.env` files, Polar tokens, customer data, or local license caches. The included `.gitignore` and packaging script exclude common secret paths.
-- The release ZIP builder writes a manifest with SHA-256 hashes. Compare the published hash with the downloaded ZIP before uploading to Polar.
-- Use a private, permission-scoped Polar access token only on your own machine or CI for catalog management. Use separate sandbox and production tokens.
+- Do not commit `.env` files, Creem API keys, customer data, or local license caches. The included `.gitignore` and packaging script exclude common secret paths.
+- The release ZIP builder writes a manifest with SHA-256 hashes. Compare the published hash with the downloaded ZIP before uploading it to Creem.
+- Use a Creem API key only on your own machine or CI for catalog and file management. Use separate test and live keys.
 - Run `npm test` on every change. Tests use a local mock and never need real keys.
-- Review Polar's current terms, privacy policy, and security practices before selling to customers.
+- Review Creem's current terms, privacy policy, and security practices before selling to customers.

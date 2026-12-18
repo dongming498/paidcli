@@ -1,28 +1,43 @@
 # Changelog
 
-## v1.0.0 — 2026-12-18
+## v1.1.0 — 2026-12-18
 
-First public release.
+**Creem edition.** The kit's monetization layer moved from Polar to Creem so sellers in mainland China have a payout route: Creem's payout list includes China, with individual sellers paid via Alipay. No customer had purchased the previous prelaunch build; it was replaced before launch.
+
+### Changed
+
+- License client now uses Creem's public `/v1/client/licenses/activate`, `/validate`, and `/deactivate` endpoints. It sends the license key and device instance ID only; no API key ships in the CLI.
+- `src/product.js` now configures `apiBaseUrl`, `storeId`, `productId`, and `checkoutUrl`. Shipped defaults point at the PaidCLI Creem sandbox store.
+- Environment overrides renamed to `PAIDCLI_STORE_ID` and `PAIDCLI_PRODUCT_ID`; API base and checkout overrides remain.
+- License handling uses Creem license instances (`instanceId`), checks HTTP 200 statuses explicitly (`active`, instance `active`, matching `product_id` and `store_id`), and releases a slot if activation returns a key for the wrong product.
+- Storefront, README, setup/security/launch guides, and legal templates now describe Creem checkout, file features, license-key features, and the “Let apps check keys without an API key” switch.
+- Public docs now include the Creem setup guide, including mainland China payout details: individual payouts via Alipay (50,000 CNY per payout; roughly 300,000–600,000 CNY per year), business payouts via local bank account.
 
 ### Included
 
 - Node.js 20+ CLI with zero runtime dependencies and no build step.
 - Commands: `audit`, `upgrade`, `license activate`, `license status`, `license deactivate`, `version`, `help`.
-- Polar customer-portal license client: activate, validate, deactivate.
-- `LicenseManager`: per-device activation, 24-hour validation cache by default, seven-day bounded offline grace, tampered-cache cap, revocation/expiry handling, config-mismatch protection, local and remote deactivation.
 - Demo launch audit: ten checks for CLI packages, two visible in the free preview, all ten and fixes with Pro.
-- Human-readable and `--json` output; consistent non-zero exit codes; global `--no-color` and `NO_COLOR` support.
+- Human-readable and `--json` output; consistent exit codes; global `--no-color` and `NO_COLOR` support.
 - Responsive storefront template with pricing, FAQ, terms, privacy, and commercial license pages; self-hosted fonts.
-- 37 tests using Node's built-in test runner and a local stateful Polar mock.
+- 37 tests using Node's built-in test runner and a local stateful Creem mock.
 - Reproducible ZIP builder (`npm run pack:kit`) with SHA-256 manifest.
 - CI matrix for Node 20/22/24 on Linux plus Windows and macOS; tag-triggered GitHub Release workflow.
-- Guides: quickstart, Polar setup, customization, security and licensing model, launch playbook, terms/privacy/refund templates.
+- Guides: Creem setup, customization, security and licensing model, launch playbook, terms/privacy/refund templates.
 - Commercial license for unlimited own and client products; no resale of the kit source as a template.
 
 ### Release artifact
 
-- File: `paidcli-kit-1.0.0.zip`
-- Size: 426,561 bytes (51 files including `MANIFEST.txt`)
-- SHA-256: `b03ad0e92952935571205bd73eeadb535e99a986fb59771254e52a5c74249eaf`
+- File: `paidcli-kit-1.1.0.zip`
+- Size: 429,228 bytes (51 files including `MANIFEST.txt`)
+- SHA-256: `e8fe47473fc7237508349fd541d4f6a6ed05125ec6b58bf477ccf85359b8d59b`
 
-The same inputs rebuild to the same archive hash.
+The same inputs rebuild to the same archive hash. The ZIP is stored in the Creem sandbox as file `file_4WZU5ieVHytWfeNaeX9mLs` and attached to sandbox product `prod_1dHGdrk2M3VIaCdfhVdJv4`.
+
+### Sandbox catalog (test mode, not yet live)
+
+- Store: `sto_r60khBiXXPZJIWWoqaXdf` (unclaimed sandbox; claim at <https://creem.io/claim> before 2026-12-25)
+- Product: `prod_1dHGdrk2M3VIaCdfhVdJv4` — $29 USD one-time, `digital-goods-service`
+- Checkout preview: <https://www.creem.io/test/product/prod_1dHGdrk2M3VIaCdfhVdJv4>
+- Features: `licenseKey` (3 device activations, no expiry) and `file` (`paidcli-kit-1.1.0.zip`)
+- **Not yet live:** seller verification, live API key, live product/file/link, and the product's client-license switch still need the human store owner. Checkout is test mode until then.

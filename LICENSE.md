@@ -29,11 +29,11 @@ You may not:
 2. **Publish the Kit** or a substantially similar derivative to a public repository, package registry, or file-sharing service as source code that others can reuse.
 3. **Share your download link or files** with another person or entity outside the Purchaser's organization.
 4. **Remove or obscure** the copyright and license notices in the Kit source, except where a product you ship does not include those notices.
-5. **Represent** the Kit as an official Polar product or as endorsed by Polar. The Kit is an independent implementation using Polar's public APIs.
+5. **Represent** the Kit as an official Creem product or as endorsed by Creem. The Kit is an independent implementation using Creem's public APIs.
 
 ## 4. Third-party services
 
-The Kit integrates with Polar. Your use of Polar is governed by Polar's own terms, including merchant-of-record, tax, refund, and payout terms. You are responsible for your account, your product listings, your pricing, your customer support, and compliance with the laws that apply to you.
+The Kit integrates with Creem. Your use of Creem is governed by Creem's own terms, including merchant-of-record, tax, refund, and payout terms. You are responsible for your account, your product listings, your pricing, your customer support, and compliance with the laws that apply to you.
 
 ## 5. Updates
 
@@ -41,7 +41,7 @@ Your purchase includes the version of the Kit available at the time of purchase 
 
 ## 6. Refunds
 
-If the Kit does not work as described in its documentation, contact support within 14 days of purchase for a refund. Refunds are processed through Polar, the merchant of record. This does not limit any rights you may have under applicable consumer law.
+If the Kit does not work as described in its documentation, contact support within 14 days of purchase for a refund. Refunds are processed through Creem, the merchant of record. This does not limit any rights you may have under applicable consumer law.
 
 ## 7. No warranty
 
