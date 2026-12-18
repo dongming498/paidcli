@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PaidCLI — Ship the CLI. Skip the billing plumbing.</title>
+    <meta
+      name="description"
+      content="PaidCLI is a production-ready starter kit for selling command-line and agent tools: Polar checkout, license activation, device limits, offline grace, a storefront, and 37 tests. $29 one-time."
+    />
+    <meta name="theme-color" content="#0b0f0d" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="canonical" href="https://dongming498.github.io/paidcli/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PaidCLI" />
+    <meta property="og:title" content="PaidCLI — Ship the CLI. Skip the billing plumbing." />
+    <meta
+      property="og:description"
+      content="Checkout, license activation, device limits, offline grace, a storefront, and tests for CLI and agent tools. One-time $29."
+    />
+    <meta property="og:url" content="https://dongming498.github.io/paidcli/" />
+    <meta property="og:image" content="https://dongming498.github.io/paidcli/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PaidCLI — Ship the CLI. Skip the billing plumbing." />
+    <meta
+      name="twitter:description"
+      content="A production-ready starter kit for selling command-line and agent tools. Polar checkout, licensing, storefront, and tests."
+    />
+    <meta name="twitter:image" content="https://dongming498.github.io/paidcli/assets/og.png" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PaidCLI Starter Kit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "A production-ready starter kit for selling command-line and agent tools with Polar checkout, license keys, device activations, offline grace, a storefront, and automated tests.",
+        "offers": {
+          "@type": "Offer",
+          "price": "29",
+          "priceCurrency": "USD",
+          "url": "https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="PaidCLI home">
+          <img src="./assets/mark.svg" alt="" width="30" height="30" />
+          <span>PaidCLI</span>
+          <span class="brand-ver">v1.0</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+          <span></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a class="nav-link" href="#why">Why</a>
+          <a class="nav-link" href="#inside">What's inside</a>
+          <a class="nav-link" href="#how">How it works</a>
+          <a class="nav-link" href="#pricing">Pricing</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <a class="nav-cta" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">Get the kit <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Starter kit for CLI &amp; agent tools</span>
+            <h1 id="hero-title">Ship the CLI.<br /><em>Skip the billing<br />plumbing.</em></h1>
+            <p class="hero-lede">
+              PaidCLI wires <strong>Polar checkout, license activation, device limits, offline grace, and a storefront</strong>
+              into your command-line tool — so you can charge for the thing you already built.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">
+                Get PaidCLI <span class="price-inline">$29 once</span> <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-ghost" href="#inside">See what's inside <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="hero-meta" aria-label="Purchase facts">
+              <li>Instant ZIP + docs</li>
+              <li>Commercial license</li>
+              <li>14-day refund</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="terminal-wrap">
+              <div class="terminal" role="group" aria-label="PaidCLI demo terminal">
+                <div class="terminal-bar">
+                  <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="terminal-title">~/acme-cli — zsh</span>
+                  <div class="terminal-tabs" role="tablist" aria-label="Demo plan">
+                    <button class="term-tab" type="button" role="tab" id="tab-free" aria-selected="true" aria-controls="panel-free">Free</button>
+                    <button class="term-tab" type="button" role="tab" id="tab-pro" aria-selected="false" aria-controls="panel-pro" tabindex="-1">Pro</button>
+                  </div>
+                </div>
+                <div class="terminal-body">
+                  <pre class="term-panel" id="panel-free" role="tabpanel" aria-labelledby="tab-free" tabindex="0"><code><span class="tk-p">$</span> <span class="tk-cmd">acme audit</span>
+
+  <span class="tk-strong">ACME LAUNCH AUDIT</span>                 <span class="tk-lock">Grade C</span>
+  Readiness <span class="tk-strong">60/100</span>            6/10 checks passed
+  Plan: Free preview — showing 2 of 10 checks
+
+  <span class="tk-pass">PASS</span>  README covers install and usage
+        Includes install and usage guidance.
+  <span class="tk-pass">PASS</span>  License file is present
+        LICENSE.md declares the terms of use.
+
+  <span class="tk-lock">[locked] 8 more checks are hidden in this preview.</span>
+
+    <span class="tk-cyan">acme upgrade</span>                open checkout
+    <span class="tk-cyan">acme license activate KEY</span>   unlock this device
+
+<span class="tk-p">$</span> <span class="tk-dim">█</span></code></pre>
+                  <pre class="term-panel" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" tabindex="0" hidden><code><span class="tk-p">$</span> <span class="tk-cmd">acme audit</span>   <span class="tk-dim"># Pro license active on this device</span>
+
+  <span class="tk-strong">ACME LAUNCH AUDIT</span>                 <span class="tk-lock">Grade B</span>
+  Readiness <span class="tk-strong">80/100</span>            8/10 checks passed
+  Plan: Pro — complete report
+
+  <span class="tk-pass">PASS</span>  README covers install and usage
+  <span class="tk-pass">PASS</span>  License file is present
+  <span class="tk-pass">PASS</span>  Package metadata is complete
+  <span class="tk-pass">PASS</span>  CLI entrypoint is runnable
+  <span class="tk-pass">PASS</span>  Supported Node.js range is declared
+  <span class="tk-fail">FAIL</span>  Automated tests are wired up
+        Missing a real npm test script.
+        <span class="tk-fix">Fix: Set "test": "node --test" and add tests.</span>
+  <span class="tk-pass">PASS</span>  CI runs the test suite
+  <span class="tk-pass">PASS</span>  Contributor documentation exists
+  <span class="tk-fail">FAIL</span>  Release automation is present
+        No workflow appears to publish a release.
+        <span class="tk-fix">Fix: Add a tag-triggered release workflow.</span>
+  <span class="tk-pass">PASS</span>  Publishing boundaries are defined
+
+  <span class="tk-lock">Address the 2 FAIL items above, then re-run.</span>
+
+<span class="tk-p">$</span> <span class="tk-dim">█</span></code></pre>
+                </div>
+                <div class="terminal-foot">
+                  <span class="term-dot" aria-hidden="true"></span>
+                  <span id="terminal-caption">Free preview — 2 of 10 checks unlocked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <div class="proof-strip" role="list" aria-label="Kit facts">
+            <div class="proof-item" role="listitem">
+              <span class="proof-num">03</span>
+              <span class="proof-label">device activations by default</span>
+            </div>
+            <div class="proof-item" role="listitem">
+              <span class="proof-num">07</span>
+              <span class="proof-label">day bounded offline grace</span>
+            </div>
+            <div class="proof-item" role="listitem">
+              <span class="proof-num">37</span>
+              <span class="proof-label">automated tests included</span>
+            </div>
+            <div class="proof-item" role="listitem">
+              <span class="proof-num">0</span>
+              <span class="proof-label">runtime dependencies</span>
+            </div>
+            <div class="proof-item" role="listitem">
+              <span class="proof-num">20+</span>
+              <span class="proof-label">Node.js 20+ · cross-platform</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Ship the tool</span><span class="marquee-star">✳</span>
+            <span>Keep the margin</span><span class="marquee-star">✳</span>
+            <span>Skip the plumbing</span><span class="marquee-star">✳</span>
+            <span>Own your checkout</span><span class="marquee-star">✳</span>
+            <span>Ship the tool</span><span class="marquee-star">✳</span>
+            <span>Keep the margin</span><span class="marquee-star">✳</span>
+            <span>Skip the plumbing</span><span class="marquee-star">✳</span>
+            <span>Own your checkout</span><span class="marquee-star">✳</span>
+          </div>
+          <div class="marquee-group">
+            <span>Ship the tool</span><span class="marquee-star">✳</span>
+            <span>Keep the margin</span><span class="marquee-star">✳</span>
+            <span>Skip the plumbing</span><span class="marquee-star">✳</span>
+            <span>Own your checkout</span><span class="marquee-star">✳</span>
+            <span>Ship the tool</span><span class="marquee-star">✳</span>
+            <span>Keep the margin</span><span class="marquee-star">✳</span>
+            <span>Skip the plumbing</span><span class="marquee-star">✳</span>
+            <span>Own your checkout</span><span class="marquee-star">✳</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem -->
+      <section class="section problem" id="why" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">01 / The gap</p>
+              <h2 id="why-title">You built the hard part.<br /><em>This is the boring part.</em></h2>
+            </div>
+            <p class="head-aside">
+              A working binary is not yet a business. Between “it runs” and “someone paid for it” sits a pile of
+              <strong>unglamorous plumbing</strong> — and it is very good at eating weekends.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal">
+              <span class="problem-num">01</span>
+              <h3>Payments plumbing</h3>
+              <p>
+                Checkout links, prices, tax, receipts, and the page that explains what people are buying. Every hour here
+                is an hour not spent on the tool.
+              </p>
+            </article>
+            <article class="problem-card reveal">
+              <span class="problem-num">02</span>
+              <h3>License state bugs</h3>
+              <p>
+                Expired keys, shared activations, offline users locked out, laptops replaced. The edge cases nobody enjoys
+                discovering in production.
+              </p>
+            </article>
+            <article class="problem-card reveal">
+              <span class="problem-num">03</span>
+              <h3>A launch that slips</h3>
+              <p>
+                Storefront, docs, refund policy, delivery ZIP, support link. The last 20% never shows up in your changelog,
+                and it is impossible to skip.
+              </p>
+            </article>
+          </div>
+
+          <div class="problem-foot reveal">
+            <p>The kit is the boring 20%, already built. Your job stays the interesting 80%.</p>
+            <a class="text-link" href="#inside">See how it fits together <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inside -->
+      <section class="section inside" id="inside" aria-labelledby="inside-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">02 / What's inside</p>
+              <h2 id="inside-title">Not a checklist.<br /><em>A working product.</em></h2>
+            </div>
+            <p class="head-aside">
+              Every layer was built and tested together. Swap in your branding, your paid feature, and your Polar IDs —
+              then ship. <strong>No framework, no glue code, no mystery.</strong>
+            </p>
+          </div>
+
+          <div class="bento">
+            <article class="b-card b-dark b-7 reveal">
+              <span class="b-tag">License manager</span>
+              <h3>A license gate that handles the awkward days.</h3>
+              <p>
+                Activate a key, remember the device, revalidate quietly, and allow offline use only for a bounded window.
+                Revoked keys get caught. Fresh installs do not pay a network tax on every run.
+              </p>
+              <ul class="feature-list">
+                <li>Three device activations by default</li>
+                <li>Seven-day offline grace, bounded against tampering</li>
+                <li>Revocation and expiry aware</li>
+                <li>Self-serve device release</li>
+              </ul>
+              <pre class="status-json" aria-label="Example license status JSON"><span class="j-punct">{</span>
+  <span class="j-key">"licensed"</span><span class="j-punct">:</span> <span class="j-bool">true</span><span class="j-punct">,</span>
+  <span class="j-key">"plan"</span><span class="j-punct">:</span> <span class="j-str">"pro"</span><span class="j-punct">,</span>
+  <span class="j-key">"status"</span><span class="j-punct">:</span> <span class="j-str">"active-offline"</span><span class="j-punct">,</span>
+  <span class="j-key">"source"</span><span class="j-punct">:</span> <span class="j-str">"offline-grace"</span><span class="j-punct">,</span>
+  <span class="j-key">"offlineUntil"</span><span class="j-punct">:</span> <span class="j-str">"2026-12-26T09:14:00.000Z"</span>
+<span class="j-punct">}</span></pre>
+            </article>
+
+            <article class="b-card b-lime b-5 reveal">
+              <span class="b-tag">Storefront</span>
+              <h3>The page that turns a repo into a product.</h3>
+              <p>
+                Pricing, FAQ, terms, privacy, and a checkout call-to-action in one responsive page. No build step, no
+                external trackers. You are reading the template right now.
+              </p>
+              <div class="mini-ticket" aria-label="Example storefront pricing ticket">
+                <div class="mini-ticket-inner">
+                  <div class="mini-ticket-row">
+                    <div>
+                      <div class="mini-ticket-name">One-time · commercial license</div>
+                      <div class="mini-ticket-title">Your CLI, unlocked.</div>
+                    </div>
+                    <div class="mini-ticket-price"><sup>$</sup>29</div>
+                  </div>
+                  <div class="mini-ticket-button">
+                    <span>Get instant access</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="b-card b-paper b-5 reveal">
+              <span class="b-tag">Delivery</span>
+              <h3>Clean packaging. No stray env files.</h3>
+              <p>
+                One command builds a reproducible ZIP with normalized timestamps, SHA-256 checksums, and strict exclusions
+                for env files, local archives, and build output. Upload it once; Polar delivers it after purchase.
+              </p>
+              <pre class="manifest" aria-label="Example release manifest"><span class="m-ok">$ npm run pack:kit</span>
+<span class="m-dim">→</span> release/paidcli-kit-1.0.0.zip
+<span class="m-dim">→</span> MANIFEST.txt · SHA-256 for every file
+<span class="m-ok">✓</span> .env* excluded     <span class="m-ok">✓</span> node_modules excluded
+<span class="m-ok">✓</span> release output excluded  <span class="m-ok">✓</span> same input → same hash</pre>
+            </article>
+
+            <article class="b-card b-dark b-7 reveal">
+              <span class="b-tag">Quality</span>
+              <h3>The tests are part of the product.</h3>
+              <div class="test-layout">
+                <div>
+                  <p>
+                    A stateful local Polar mock exercises activation limits, stale caches, revocations, grace expiry, and a
+                    tampered cache. CLI flows run end to end in human and JSON modes. No account, network, or credentials
+                    needed.
+                  </p>
+                  <div class="test-score">37 <span>tests included<br />on every run</span></div>
+                </div>
+                <div>
+                  <ul class="test-table" aria-label="Test coverage summary">
+                    <li><span class="test-name">License lifecycle</span><span class="test-count">13 tests</span></li>
+                    <li><span class="test-name">Polar API client</span><span class="test-count">7 tests</span></li>
+                    <li><span class="test-name">Launch audit checks</span><span class="test-count">6 tests</span></li>
+                    <li><span class="test-name">CLI flows</span><span class="test-count">5 tests</span></li>
+                    <li><span class="test-name">Argument parser &amp; storage</span><span class="test-count">6 tests</span></li>
+                  </ul>
+                  <p class="test-caption">npm test · Node.js 20+ · fully offline</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section how dark-section on-dark" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow on-dark">03 / Under the hood</p>
+              <h2 id="how-title">Three steps from binary<br /><em>to business.</em></h2>
+            </div>
+            <p class="head-aside">
+              No framework, no build step, no server to babysit. The whole loop is plain Node.js, a Polar catalog, and
+              <strong>files you control.</strong>
+            </p>
+          </div>
+
+          <div class="how-grid">
+            <div class="reveal">
+              <ol class="steps">
+                <li class="step">
+                  <span class="step-no">01</span>
+                  <div>
+                    <h3>Connect your Polar catalog</h3>
+                    <p>
+                      Create a license-key benefit, a one-time product, and a file-download benefit. Drop the public
+                      organization ID, benefit ID, and checkout URL into <code>src/product.js</code> — three lines, no
+                      secrets.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-no">02</span>
+                  <div>
+                    <h3>Swap in your value</h3>
+                    <p>
+                      Keep the licensing core. Replace the demo launch audit with the command your customers care about,
+                      and gate it with a single <code>await manager.status()</code> call.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-no">03</span>
+                  <div>
+                    <h3>Publish and get paid</h3>
+                    <p>
+                      Deploy the static storefront, upload the built ZIP to Polar, and share your link. Buyers get a key
+                      and the files instantly; <code>upgrade</code> opens checkout from inside your CLI.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <div class="steps-cta">
+                <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">Get the starter kit <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/dongming498/paidcli/blob/main/docs/polar-setup.md" target="_blank" rel="noopener">
+                  Read the Polar setup <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="code-window reveal">
+              <div class="code-head">
+                <span class="code-file">src/commands/export.js</span>
+                <button class="copy-btn" type="button" data-copy-target="guard-code">Copy code</button>
+              </div>
+              <pre class="code-body"><code id="guard-code"><span class="c-keyword">const</span> entitlement = <span class="c-keyword">await</span> manager.<span class="c-fn">status</span>();
+
+<span class="c-keyword">if</span> (!entitlement.<span class="c-prop">licensed</span>) {
+  out.<span class="c-fn">out</span>(<span class="c-str">'Export is a Pro feature.'</span>);
+  out.<span class="c-fn">out</span>(<span class="c-str">`Upgrade: <span class="c-keyword">${</span>product.<span class="c-prop">checkoutUrl</span><span class="c-keyword">}</span>`</span>);
+  <span class="c-keyword">return</span> <span class="c-str">1</span>;
+}
+
+<span class="c-comment">// Your actual value lives here.</span>
+<span class="c-keyword">await</span> <span class="c-fn">runExport</span>(positionals[<span class="c-str">0</span>]);</code></pre>
+              <div class="code-foot">
+                <span>No runtime dependencies</span>
+                <span>Graceful when offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">04 / Pricing</p>
+              <h2 id="pricing-title">One price.<br /><em>Your product, unlocked.</em></h2>
+            </div>
+            <p class="head-aside">
+              Buy once and use it for as many products as you can build. The license covers unlimited own and client
+              projects — it just can't be resold as a template. <strong>No subscription. No seat count.</strong>
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card reveal" aria-label="PaidCLI Starter Kit">
+              <div class="price-top">
+                <span class="price-badge">One-time purchase</span>
+                <span class="price-top-note">USD · Launch price</span>
+              </div>
+              <h3 class="price-name">PaidCLI Starter Kit</h3>
+              <div class="price-row">
+                <span class="price-amount">$29</span>
+                <span class="price-currency">USD<br />pay once</span>
+              </div>
+              <p class="price-note">
+                Everything below, delivered as a ZIP the moment checkout completes. Yours to customize, extend, and ship.
+              </p>
+              <a class="btn btn-primary btn-block price-cta" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">
+                Get the kit on Polar <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <p class="price-fine">Secure checkout, receipts &amp; applicable tax handled by Polar · 14-day refund</p>
+
+              <div class="price-divider" role="presentation"></div>
+              <p class="price-col-title">The code</p>
+              <ul class="price-list">
+                <li>Complete Node.js CLI source</li>
+                <li>Polar license activation + validation</li>
+                <li>37-test suite with local Polar mock</li>
+                <li>Responsive storefront template</li>
+                <li>Reproducible ZIP builder + manifest</li>
+                <li>CI and tag-release workflows</li>
+              </ul>
+              <p class="price-col-title">The playbook</p>
+              <ul class="price-list">
+                <li>Polar sandbox → production guide</li>
+                <li>Customization &amp; gating patterns</li>
+                <li>Security model and runbook</li>
+                <li>Launch playbook and checklists</li>
+                <li>Terms, refund &amp; privacy templates</li>
+                <li>v1 updates included</li>
+              </ul>
+            </article>
+
+            <aside class="price-side" aria-label="Who this kit is for">
+              <div class="fit-card fit-yes reveal">
+                <h3><span class="fit-mark" aria-hidden="true">✓</span> This is for you if…</h3>
+                <ul>
+                  <li><strong>You have a CLI or agent tool</strong> that more people would pay for if buying it were easy.</li>
+                  <li><strong>You'd rather ship your feature</strong> than spend a week on checkout, licensing, and policy pages.</li>
+                  <li><strong>You want to read the source</strong>, change it, and own it — not rent a dashboard.</li>
+                </ul>
+              </div>
+              <div class="fit-card fit-no reveal">
+                <h3><span class="fit-mark" aria-hidden="true">×</span> This isn't for you if…</h3>
+                <ul>
+                  <li>You want guaranteed sales or passive income. A kit removes plumbing; it cannot manufacture demand.</li>
+                  <li>You need a no-code app or a full SaaS boilerplate with user accounts and a database.</li>
+                  <li>You need server-side DRM. This is an honest client-side license gate, and the docs say exactly where its limits are.</li>
+                </ul>
+              </div>
+              <div class="honest-note reveal">
+                <span class="hn-mark" aria-hidden="true">!</span>
+                <p>
+                  <strong>No income promises.</strong> PaidCLI gives you working monetization infrastructure and a practical
+                  launch plan. Whether people buy depends on the problem your tool solves — and how well you tell people
+                  about it.
+                </p>
+              </div>
+              <div class="text-links-row reveal">
+                <a class="text-link" href="https://github.com/dongming498/paidcli" target="_blank" rel="noopener">
+                  Inspect the public docs <span aria-hidden="true">↗</span>
+                </a>
+                <a class="text-link" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">Buy the kit <span aria-hidden="true">→</span></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <div class="faq-side reveal">
+            <p class="eyebrow">05 / Fair questions</p>
+            <h2 id="faq-title">Questions,<br /><em>answered plainly.</em></h2>
+            <p>
+              If something here is still unclear, open an issue on GitHub. Real answers, no sales script.
+            </p>
+            <a class="text-link" href="https://github.com/dongming498/paidcli/issues" target="_blank" rel="noopener">
+              Ask on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item" open>
+              <summary>
+                <span>Is PaidCLI an official Polar product?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  No. It is an independent starter kit built on Polar's public APIs. You create your own Polar organization
+                  and agree to Polar's terms. PaidCLI is not affiliated with or endorsed by Polar.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Do I need a Polar account to sell?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Yes. Polar acts as merchant of record: it handles checkout, tax, receipts, license keys, and payouts.
+                  Creating an account is free, and Polar's current fees apply to sales. You'll complete Polar's account
+                  review and connect a payout account before accepting live payments.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>What do I actually receive after buying?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  A ZIP containing the complete CLI source, tests, storefront template, setup and launch docs, and a
+                  commercial license. You also receive a license key in Polar's customer portal so you can activate the
+                  demo Pro features and see the full flow working. Updates published to this product are available from the
+                  same portal.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>How does licensing work without a server?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Your CLI calls Polar's public customer-portal endpoints to activate and validate keys, then caches a
+                  successful verification locally. When Polar is unreachable, a previously verified install keeps working
+                  for a bounded grace period, then requires revalidation. No access token ships in the CLI.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Does the license gate stop piracy?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  No — and any kit claiming otherwise is selling you a story. It stops casual key sharing and reuse,
+                  enforces device limits, and respects revocations. A determined user can patch client-side JavaScript. If
+                  you need stronger protection, keep the valuable part behind your own API; the security guide covers the
+                  trade-offs honestly.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Can I use it for client work or multiple products?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Yes. One purchase covers unlimited products you own or build for clients. You may not resell, publish, or
+                  redistribute the kit source itself as a template, boilerplate, or competing product. See the
+                  <a href="./license.html">license</a> for the exact terms.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>What are the technical requirements?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Node.js 20 or newer. The kit has zero runtime dependencies and no build step, and is designed for macOS,
+                  Linux, and Windows. Its tests run fully offline against a local mock of Polar's license endpoints. The
+                  storefront is plain HTML, CSS, and JavaScript that you can host anywhere static.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>What if it doesn't work for me?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Ask for a refund within 14 days of purchase if the kit does not work as described in its docs. Sales are
+                  processed by Polar as merchant of record. For setup questions, open a GitHub issue or use the support
+                  link on your Polar receipt. See the <a href="./terms.html">terms</a>.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Is this a get-rich-quick product?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  No. It is working monetization plumbing plus a practical launch playbook. It can save you days of
+                  engineering and give you a credible paid offer, but it cannot promise sales, traffic, or profit. The
+                  public docs and real demo output are available so you can judge the substance before buying.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="final-cta on-dark" aria-labelledby="final-title">
+        <svg class="final-star" viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M100 0c5 65 30 90 100 100-70 10-95 35-100 100-5-65-30-90-100-100C70 90 95 65 100 0Z" fill="#c8f56a" />
+        </svg>
+        <div class="wrap final-inner">
+          <p class="eyebrow on-dark">Ready when your CLI is</p>
+          <h2 id="final-title">Your CLI deserves<br /><em>a checkout button.</em></h2>
+          <p>
+            Skip the weekend of license plumbing. Start with a kit that already knows how to take the money and unlock
+            the feature.
+          </p>
+          <div class="final-actions">
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_PRlKv3WhspQzR5dQpO29ZWYopqOw0kJlcju2v2OhsQL">Get PaidCLI — $29 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/dongming498/paidcli" target="_blank" rel="noopener">Read the public docs</a>
+          </div>
+          <p class="final-fine">One-time purchase · Instant ZIP delivery via Polar · 14-day refund</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="PaidCLI home">
+              <img src="./assets/mark.svg" alt="" width="30" height="30" />
+              <span>PaidCLI</span>
+            </a>
+            <p>The monetization layer for command-line and agent tools. Built with plain Node.js, plain HTML, and a healthy disrespect for boilerplate.</p>
+            <p class="footer-note">Independent project. Not affiliated with or endorsed by Polar.</p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-title">Product</h3>
+            <ul>
+              <li><a href="#why">Why PaidCLI</a></li>
+              <li><a href="#inside">What's inside</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-title">Resources</h3>
+            <ul>
+              <li><a href="https://github.com/dongming498/paidcli" target="_blank" rel="noopener">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/dongming498/paidcli/blob/main/docs/quickstart.md" target="_blank" rel="noopener">Quickstart ↗</a></li>
+              <li><a href="https://github.com/dongming498/paidcli/blob/main/docs/polar-setup.md" target="_blank" rel="noopener">Polar setup ↗</a></li>
+              <li><a href="https://github.com/dongming498/paidcli/blob/main/docs/security.md" target="_blank" rel="noopener">Security model ↗</a></li>
+              <li><a href="https://github.com/dongming498/paidcli/issues" target="_blank" rel="noopener">Support &amp; issues ↗</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-title">Legal</h3>
+            <ul>
+              <li><a href="./terms.html">Terms &amp; refunds</a></li>
+              <li><a href="./privacy.html">Privacy</a></li>
+              <li><a href="./license.html">License</a></li>
+              <li><a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">Polar privacy ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PaidCLI. All rights reserved.</span>
+          <span class="footer-status">v1.0 · built for people who ship</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
