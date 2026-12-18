@@ -56,7 +56,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="prelaunch-bar" role="status">
-      <strong>Preview store:</strong> Creem checkout is in sandbox test mode — real payments unlock after the store is claimed and verified.
+      <strong>Preview store:</strong> Creem checkout is in sandbox test mode — real payments unlock after seller verification.
       <a href="#faq">Why?</a>
     </div>
 
@@ -65,7 +65,7 @@
         <a class="brand" href="#top" aria-label="PaidCLI home">
           <img src="./assets/mark.svg" alt="" width="30" height="30" />
           <span>PaidCLI</span>
-          <span class="brand-ver">v1.1</span>
+          <span class="brand-ver">v1.1.1</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
           <span></span>
@@ -337,7 +337,7 @@
                 for env files, local archives, and build output. Upload it once; Creem delivers it after purchase.
               </p>
               <pre class="manifest" aria-label="Example release manifest"><span class="m-ok">$ npm run pack:kit</span>
-<span class="m-dim">→</span> release/paidcli-kit-1.1.0.zip
+<span class="m-dim">→</span> release/paidcli-kit-1.1.1.zip
 <span class="m-dim">→</span> MANIFEST.txt · SHA-256 for every file
 <span class="m-ok">✓</span> .env* excluded     <span class="m-ok">✓</span> node_modules excluded
 <span class="m-ok">✓</span> release output excluded  <span class="m-ok">✓</span> same input → same hash</pre>
@@ -484,7 +484,7 @@
               <a class="btn btn-primary btn-block price-cta" href="https://www.creem.io/test/product/prod_1dHGdrk2M3VIaCdfhVdJv4">
                 Get the kit on Creem <span class="arrow" aria-hidden="true">↗</span>
               </a>
-              <p class="price-fine">Secure checkout, receipts &amp; applicable tax handled by Creem · 14-day refund</p>
+              <p class="price-fine">Secure checkout, receipts &amp; applicable tax handled by Creem · <a href="./refund.html">14-day refund</a></p>
 
               <div class="price-divider" role="presentation"></div>
               <p class="price-col-title">The code</p>
@@ -577,9 +577,9 @@
               </summary>
               <div class="faq-answer">
                 <p>
-                  Not for real payments yet. The storefront and Creem product catalog are ready, but the store is still an
-                  unclaimed sandbox. The checkout links currently open Creem's test-mode product page; they will be switched
-                  to the live product after the store owner completes verification. No approval date is guaranteed.
+                  Not for real payments yet. The storefront and Creem product catalog are ready, but merchant verification is
+                  still pending. The checkout links currently open Creem's test-mode product page; they will switch to the
+                  live product once the store is verified and live mode is enabled. No approval date is guaranteed.
                 </p>
               </div>
             </details>
@@ -672,8 +672,9 @@
               <div class="faq-answer">
                 <p>
                   Ask for a refund within 14 days of purchase if the kit does not work as described in its docs. Sales are
-                  processed by Creem as merchant of record. For setup questions, open a GitHub issue or use the support
-                  link on your Creem receipt. See the <a href="./terms.html">terms</a>.
+                  processed by Creem as merchant of record. For setup questions, email
+                  <a href="mailto:1952281921@qq.com">1952281921@qq.com</a> or open a GitHub issue. See the
+                  <a href="./terms.html">terms</a> and <a href="./refund.html">refund policy</a>.
                 </p>
               </div>
             </details>
@@ -724,6 +725,7 @@
               <span>PaidCLI</span>
             </a>
             <p>The monetization layer for command-line and agent tools. Built with plain Node.js, plain HTML, and a healthy disrespect for boilerplate.</p>
+            <p class="footer-contact">Support: <a href="mailto:1952281921@qq.com">1952281921@qq.com</a></p>
             <p class="footer-note">Independent project. Not affiliated with or endorsed by Creem.</p>
           </div>
           <div class="footer-col">
@@ -744,12 +746,14 @@
               <li><a href="https://github.com/dongming498/paidcli/blob/main/docs/creem-setup.md" target="_blank" rel="noopener">Creem setup ↗</a></li>
               <li><a href="https://github.com/dongming498/paidcli/blob/main/docs/security.md" target="_blank" rel="noopener">Security model ↗</a></li>
               <li><a href="https://github.com/dongming498/paidcli/issues" target="_blank" rel="noopener">Support &amp; issues ↗</a></li>
+              <li><a href="mailto:1952281921@qq.com">Email support ↗</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h3 class="footer-title">Legal</h3>
             <ul>
-              <li><a href="./terms.html">Terms &amp; refunds</a></li>
+              <li><a href="./terms.html">Terms of service</a></li>
+              <li><a href="./refund.html">Refund policy</a></li>
               <li><a href="./privacy.html">Privacy</a></li>
               <li><a href="./license.html">License</a></li>
               <li><a href="https://www.creem.io/privacy" target="_blank" rel="noopener">Creem privacy ↗</a></li>
@@ -758,7 +762,7 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 PaidCLI. All rights reserved.</span>
-          <span class="footer-status">v1.1 · built for people who ship</span>
+          <span class="footer-status">v1.1.1 · built for people who ship</span>
         </div>
       </div>
     </footer>

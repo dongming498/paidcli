@@ -95,7 +95,7 @@ Then attach the file to the product as a `file` feature:
 
 Send this to `PATCH /v1/products/{product_id}`. Remember that on update, `features` is the complete set of types included in the request. Include the existing license-key feature (with its `id` and `external_id`) alongside the new file feature so both are kept. Read the product back with `GET /v1/products/{id}` to confirm both features are present.
 
-The kit's sandbox product uses the file `paidcli-kit-1.1.0.zip`. Upload your own built ZIP when you make the product yours. Every buyer then sees the file and their license key on the Creem confirmation page, in their receipt, and in the customer portal.
+The kit's sandbox product uses the file `paidcli-kit-1.1.1.zip`. Upload your own built ZIP when you make the product yours. Every buyer then sees the file and their license key on the Creem confirmation page, in their receipt, and in the customer portal.
 
 ## 4. Turn on app license checks
 

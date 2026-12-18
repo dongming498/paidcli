@@ -16,7 +16,7 @@ A production-ready starter kit for selling command-line and agent tools.</p>
   <a href="https://github.com/dongming498/paidcli/issues">Issues</a>
 </p>
 
-> **Store status:** The storefront and the Creem sandbox catalog are live. The sandbox store has not yet been claimed and verified by its owner, so the checkout links currently open **Creem test mode** and cannot accept real payments. They will be switched to the live product after verification. No approval date is guaranteed.
+> **Store status:** The storefront and the claimed Creem sandbox catalog are live, and test-mode client license checks are enabled. **Real payments are not active yet:** the owner still needs to finish Creem seller verification (KYC), enable live mode, and add a live product. Creem's review also requires a custom domain and a matching support email shown on the site; the public site is still on GitHub Pages while that is being arranged. Checkout links currently open **Creem test mode**. No approval date is guaranteed.
 
 ![PaidCLI storefront](./assets/readme-hero.png)
 
@@ -31,6 +31,7 @@ PaidCLI is a zero-runtime-dependency Node.js starter kit that adds the business 
 - **Disabled, expired, and deactivated-aware** validation. Creem answers HTTP 200 even for inactive licenses, so the CLI checks key status, instance status, product ID, and store ID before granting Pro.
 - **A real demo paid feature**: a 10-check launch audit for CLI packages, with two checks free and all ten plus fixes unlocked by Pro.
 - **A responsive storefront template**: pricing, FAQ, terms, privacy, license, and an honest security note. No build step or trackers.
+- **A dedicated refund policy page** and a real support email shown on the site, legal pages, and receipts.
 - **37 offline tests** using a local, stateful Creem mock: activation limits, stale caches, disabled/expired keys, deactivated devices, grace expiry, tampering, wrong-product keys, JSON CLI flows, and more.
 - **Release automation**: reproducible ZIP builder with a SHA-256 manifest, plus CI and tag-release workflows.
 - **Plain-English docs**: Creem setup (sandbox to live), customization, security runbook, launch playbook, and terms/privacy/refund templates.
@@ -105,13 +106,14 @@ paidcli-kit/
 - **[Creem setup](./docs/creem-setup.md)** — create the product and license-key feature, upload and attach the ZIP, turn on public license checks, test in sandbox, go live; includes China payout details.
 - **[Security and licensing model](./docs/security.md)** — no API key in the client, bounded offline grace, tamper limits, disabled/expired/deactivated handling, and what client-side licensing does not protect.
 - **[Changelog](./CHANGELOG.md)** — release notes and archive checksums.
-- **[Terms & refunds](https://dongming498.github.io/paidcli/terms.html)** and **[Privacy](https://dongming498.github.io/paidcli/privacy.html)**.
+- **[Terms of service](https://dongming498.github.io/paidcli/terms.html)**, **[Refund policy](https://dongming498.github.io/paidcli/refund.html)**, and **[Privacy](https://dongming498.github.io/paidcli/privacy.html)**.
+- **Support:** email <1952281921@qq.com> or [open an issue](https://github.com/dongming498/paidcli/issues).
 
 ## Purchasing and delivery
 
 Checkout is operated by [Creem](https://www.creem.io) as merchant of record. Creem handles payment, applicable tax, receipts, license keys, file delivery, and payouts. The price is $29 USD as a one-time purchase; the live price is always the one shown at checkout. If the kit does not work as described in its documentation, request a refund within 14 days through the support link on your Creem receipt or the issue tracker.
 
-Credits: the kit was previously wired to Polar. It now uses Creem because Polar's payout country list does not include mainland China, while Creem supports China sellers (individuals paid via Alipay). PaidCLI is an independent product and is not affiliated with or endorsed by Creem.
+Credits: the kit was previously wired to Polar. It now uses Creem because Polar's payout country list does not include mainland China, while Creem supports China sellers (individuals paid via Alipay). PaidCLI is an independent product and is not affiliated with or endorsed by Creem. Customer support: <1952281921@qq.com>.
 
 ## Repository layout
 

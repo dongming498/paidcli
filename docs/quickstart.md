@@ -12,7 +12,7 @@ PaidCLI is a starter kit for selling a command-line or agent tool. This page is 
 ## 1. Unzip and verify
 
 ```sh
-unzip paidcli-kit-1.1.0.zip -d paidcli-kit
+unzip paidcli-kit-1.1.1.zip -d paidcli-kit
 cd paidcli-kit
 
 # Run the offline test suite (37 tests, local mock only)
@@ -133,7 +133,7 @@ Upload the ZIP to Creem and confirm it, then attach the confirmed file ID to the
 - [ ] Three activations work; the fourth gets a clear error; deactivation frees a slot.
 - [ ] A disabled or expired key is denied at the next validation; a deactivated device is denied even though Creem returns HTTP 200.
 - [ ] Offline use shows a notice during grace and is denied after expiry.
-- [ ] Your site's price, product name, license, refund policy, and support link match Creem.
+- [ ] Your site's price, product name, license, refund policy, and support email match Creem, and the site uses your own custom domain (Creem does not accept `github.io` or other free hosting subdomains).
 - [ ] Your live Creem account is verified, live mode has its own product, file feature, license switch, and link, and any preview notices have been removed.
 - [ ] No API keys, `.env` files, local license caches, or customer data are in the ZIP or repo.
 

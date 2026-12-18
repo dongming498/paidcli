@@ -162,17 +162,6 @@ button {
    Header
    -------------------------------------------------------------------------- */
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 80;
-  background: rgba(11, 15, 13, 0.9);
-  border-bottom: 1px solid rgba(246, 243, 233, 0.09);
-  color: var(--dark-text);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
 .prelaunch-bar {
   padding: 9px var(--gutter);
   background: var(--amber);
@@ -197,6 +186,17 @@ button {
   color: var(--ink);
   font-weight: 700;
   text-underline-offset: 2px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(11, 15, 13, 0.9);
+  border-bottom: 1px solid rgba(246, 243, 233, 0.09);
+  color: var(--dark-text);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .nav {
@@ -2226,6 +2226,25 @@ button {
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.65;
+}
+
+.footer-brand .footer-contact {
+  margin: 0 0 14px;
+  color: #c8d2c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-brand .footer-contact a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.price-fine a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .footer-title {

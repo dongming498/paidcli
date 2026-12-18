@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.1.1 — 2026-12-18
+
+### Added
+
+- Dedicated **Refund Policy** page (`refund.html`) with clear 14-day refund terms, request steps, Creem processing, and chargeback guidance.
+- Public support email **1952281921@qq.com** shown on the storefront footer, contact links, FAQ, terms, privacy, license, refund policy, and README. The site shows the same contact used for Creem seller details.
+- Support and refund links in the legal footer navigation on the storefront pages.
+
+### Changed
+
+- Version bumped to 1.1.1 in `package.json`, `src/product.js`, CLI output, storefront, and docs.
+- Quoted and public support instructions now reference the support email as well as GitHub Issues.
+
+### Release artifact
+
+- File: `paidcli-kit-1.1.1.zip`
+- Size: 432,140 bytes (52 files including `MANIFEST.txt`)
+- SHA-256: `529b633faeb93eae8873e314568011fd4db0d95139abe6872e1a38cd5d60230b`
+- Creem sandbox file ID: `file_NQpZakbgmrmQp9i6px31J`, attached to sandbox product `prod_1dHGdrk2M3VIaCdfhVdJv4` in place of v1.1.0.
+
+### Verification and live status
+
+- 37/37 tests pass; extracted archive passes 37/37 and the self-audit scores 100/100.
+- The Creem sandbox store has been claimed and renamed **PaidCLI2**. The test-mode product now shows “PaidCLI2” as the provider on the checkout page.
+- The product switch **“允许应用在没有 API 密钥的情况下检查密钥”** (let apps check keys without an API key) was enabled and saved in test mode on 2026-12-18.
+- **Not live yet:** Creem seller verification (KYC, China/Alipay individual payout), live mode product/file/license switch, custom domain, and real payments. The storefront keeps a preview notice until those are complete.
+
 ## v1.1.0 — 2026-12-18
 
 **Creem edition.** The kit's monetization layer moved from Polar to Creem so sellers in mainland China have a payout route: Creem's payout list includes China, with individual sellers paid via Alipay. No customer had purchased the previous prelaunch build; it was replaced before launch.
