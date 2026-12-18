@@ -16,6 +16,8 @@ A production-ready starter kit for selling command-line and agent tools.</p>
   <a href="https://github.com/dongming498/paidcli/issues">Issues</a>
 </p>
 
+> **Store status:** The storefront and product catalog are live. Polar merchant verification is still pending, so checkout is currently in preview mode and cannot accept payments. Buy links will start working after the merchant account is verified.
+
 ![PaidCLI storefront](./assets/readme-hero.png)
 
 ## What it is
