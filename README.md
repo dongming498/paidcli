@@ -8,15 +8,13 @@
 A production-ready starter kit for selling command-line and agent tools.</p>
 
 <p align="center">
-  <a href="https://www.creem.io/test/product/prod_1dHGdrk2M3VIaCdfhVdJv4"><strong>Preview the checkout on Creem — $29 USD once →</strong></a><br />
-  <a href="https://dongming498.github.io/paidcli/">Live storefront</a> ·
+  <a href="https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz"><strong>Get PaidCLI on Creem — $29 USD once →</strong></a><br />
+  <a href="https://paidcli.com/">Storefront</a> ·
   <a href="./docs/quickstart.md">Quickstart</a> ·
   <a href="./docs/creem-setup.md">Creem setup</a> ·
   <a href="./docs/security.md">Security model</a> ·
   <a href="https://github.com/dongming498/paidcli/issues">Issues</a>
 </p>
-
-> **Store status:** The storefront and the claimed Creem sandbox catalog are live, and test-mode client license checks are enabled. **Real payments are not active yet:** the owner still needs to finish Creem seller verification (KYC), enable live mode, and add a live product. Creem's review also requires a custom domain and a matching support email shown on the site; the public site is still on GitHub Pages while that is being arranged. Checkout links currently open **Creem test mode**. No approval date is guaranteed.
 
 ![PaidCLI storefront](./assets/readme-hero.png)
 
@@ -106,20 +104,20 @@ paidcli-kit/
 - **[Creem setup](./docs/creem-setup.md)** — create the product and license-key feature, upload and attach the ZIP, turn on public license checks, test in sandbox, go live; includes China payout details.
 - **[Security and licensing model](./docs/security.md)** — no API key in the client, bounded offline grace, tamper limits, disabled/expired/deactivated handling, and what client-side licensing does not protect.
 - **[Changelog](./CHANGELOG.md)** — release notes and archive checksums.
-- **[Terms of service](https://dongming498.github.io/paidcli/terms.html)**, **[Refund policy](https://dongming498.github.io/paidcli/refund.html)**, and **[Privacy](https://dongming498.github.io/paidcli/privacy.html)**.
+- **[Terms of service](https://paidcli.com/terms.html)**, **[Refund policy](https://paidcli.com/refund.html)**, and **[Privacy](https://paidcli.com/privacy.html)**.
 - **Support:** email <1952281921@qq.com> or [open an issue](https://github.com/dongming498/paidcli/issues).
 
 ## Purchasing and delivery
 
-Checkout is operated by [Creem](https://www.creem.io) as merchant of record. Creem handles payment, applicable tax, receipts, license keys, file delivery, and payouts. The price is $29 USD as a one-time purchase; the live price is always the one shown at checkout. If the kit does not work as described in its documentation, request a refund within 14 days through the support link on your Creem receipt or the issue tracker.
+Checkout is operated by [Creem](https://www.creem.io) as merchant of record. Creem handles payment, applicable tax, receipts, license keys, file delivery, and payouts. The price is $29 USD as a one-time purchase; the live price is always the one shown at checkout. If the kit does not work as described in its documentation, request a refund within 14 days by emailing <1952281921@qq.com> or through the issue tracker.
 
 Credits: the kit was previously wired to Polar. It now uses Creem because Polar's payout country list does not include mainland China, while Creem supports China sellers (individuals paid via Alipay). PaidCLI is an independent product and is not affiliated with or endorsed by Creem. Customer support: <1952281921@qq.com>.
 
 ## Repository layout
 
 ```text
-index.html, styles.css, app.js     # live storefront (GitHub Pages)
-terms.html, privacy.html, license.html
+index.html, styles.css, app.js     # storefront served at https://paidcli.com/
+terms.html, privacy.html, license.html, refund.html
 assets/                            # logo, social preview, screenshots, self-hosted fonts + licenses
 docs/                              # public evaluation and setup docs
 LICENSE.md                         # commercial license for the PaidCLI Starter Kit
@@ -133,4 +131,4 @@ The PaidCLI Starter Kit is sold under the [PaidCLI Commercial License](./LICENSE
 
 ## Contact
 
-Open an issue at <https://github.com/dongming498/paidcli/issues> for support or bug reports. Do not post license keys, payment details, or customer information in public issues.
+Email <1952281921@qq.com> or open an issue at <https://github.com/dongming498/paidcli/issues> for support or bug reports. Do not post license keys, payment details, or customer information in public issues.

@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.2.0 — 2026-12-19
+
+### Changed
+
+- **Live production defaults.** `src/product.js` now points to the Creem live API (`https://api.creem.io`), live store `sto_r60khBiXXPZJIWWoqaXdf`, live product `prod_3VlNM39O22SjZfMULZmWKz`, and checkout <https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz>. All seven storefront purchase links use the live product; JSON-LD availability is `InStock`.
+- **Custom domain.** The storefront canonical, Open Graph, Twitter, sitemap, robots, README, and docs now use **https://paidcli.com/**; GitHub Pages serves the site at the apex domain with `www` CNAME to `dongming498.github.io`.
+- Storefront preview banner and FAQ entry about sandbox mode removed; storefront pages show v1.2.0.
+- Version bumped to 1.2.0 in `package.json`, `src/product.js`, CLI output, tests, docs, and storefront.
+- Documentation now describes the shipped defaults as the PaidCLI live catalog, with live-vs-test guidance retained.
+
+### Release artifact
+
+- File: `paidcli-kit-1.2.0.zip`
+- Size: 432,169 bytes (52 files including `MANIFEST.txt`)
+- SHA-256: `73b6a52c5549a973b4294c1a2e521c321e9322bbdd6b28c6c90767766a525745`
+- Creem live file ID: `file_5VRmhVdF2LcetniOsHYmmf`, attached to live product `prod_3VlNM39O22SjZfMULZmWKz` (license feature `12afe316-c335-4356-a5b4-e18486450d90`, file feature `1f727056-8ffe-4dfe-b17d-e560d8f69248`).
+- Tested: 37/37 tests pass, source and extracted archive audit at 100/100; live ZIP differs from the earlier sandbox delivery only in live configuration/docs/domain updates.
+
+### Launch status
+
+- Storefront: <https://paidcli.com/> on GitHub Pages.
+- Creem review: first submission returned `Changes requested — inaccessible website` because `paidcli.com` was still on registry `client hold`. The domain is now active and resolves; the site is being submitted for re-review. **Live payments remain disabled until Creem approves the account.**
+
 ## v1.1.1 — 2026-12-18
 
 ### Added

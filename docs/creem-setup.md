@@ -6,7 +6,7 @@ Creem is a practical choice for sellers in **mainland China**: its payout list i
 
 ## What you need
 
-- A Creem store. The kit ships configured for its agent sandbox (`sto_r60khBiXXPZJIWWoqaXdf`), which your human claims at <https://creem.io/claim>. For your own product, use your own store.
+- A Creem store. The kit ships configured for the PaidCLI live store (`sto_r60khBiXXPZJIWWoqaXdf`) and live product. For your own product, use your own store and replace the public IDs and checkout URL in `src/product.js`.
 - Your finished kit ZIP from `npm run pack:kit`. It is written to `release/`.
 - A verified seller account to take live payments. Only the human store owner can complete identity/business verification (KYC/KYB). Creem's dashboard normally asks for this under **Balances → Payout Account** before live mode is enabled.
 
@@ -32,7 +32,7 @@ Sign in at <https://www.creem.io>, switch the sidebar toggle to the environment 
 
 ## 2. Create the product and license keys
 
-The quickest reliable path is the Creem dashboard, or `POST /v1/products` with your environment's API key. The kit's sandbox catalog was created with this payload:
+The quickest reliable path is the Creem dashboard, or `POST /v1/products` with your environment's API key. The kit's catalog was created with this payload (use a live key for live products):
 
 ```json
 {
@@ -68,7 +68,7 @@ After creating the product, copy:
 - its **product ID** (`prod_...`);
 - its **checkout link** (`product_url` from the response or the Share button in the dashboard).
 
-In the kit's sandbox these are `sto_r60khBiXXPZJIWWoqaXdf`, `prod_1dHGdrk2M3VIaCdfhVdJv4`, and `https://www.creem.io/test/product/prod_1dHGdrk2M3VIaCdfhVdJv4`. Your live IDs will be different.
+The shipped kit uses these live values: `sto_r60khBiXXPZJIWWoqaXdf`, `prod_3VlNM39O22SjZfMULZmWKz`, and `https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz`. If you create your own product, your IDs will be different.
 
 ## 3. Upload and attach the kit ZIP
 
@@ -95,7 +95,7 @@ Then attach the file to the product as a `file` feature:
 
 Send this to `PATCH /v1/products/{product_id}`. Remember that on update, `features` is the complete set of types included in the request. Include the existing license-key feature (with its `id` and `external_id`) alongside the new file feature so both are kept. Read the product back with `GET /v1/products/{id}` to confirm both features are present.
 
-The kit's sandbox product uses the file `paidcli-kit-1.1.1.zip`. Upload your own built ZIP when you make the product yours. Every buyer then sees the file and their license key on the Creem confirmation page, in their receipt, and in the customer portal.
+The kit's live product uses the file `paidcli-kit-1.2.0.zip`. Upload your own built ZIP when you make the product yours. Every buyer then sees the file and their license key on the Creem confirmation page, in their receipt, and in the customer portal.
 
 ## 4. Turn on app license checks
 

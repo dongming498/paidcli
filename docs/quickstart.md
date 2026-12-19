@@ -12,7 +12,7 @@ PaidCLI is a starter kit for selling a command-line or agent tool. This page is 
 ## 1. Unzip and verify
 
 ```sh
-unzip paidcli-kit-1.1.1.zip -d paidcli-kit
+unzip paidcli-kit-1.2.0.zip -d paidcli-kit
 cd paidcli-kit
 
 # Run the offline test suite (37 tests, local mock only)
@@ -32,7 +32,7 @@ You can also validate your downloaded archive before unzipping: `MANIFEST.txt` i
 
 ## 2. Connect your Creem catalog
 
-The kit ships with the PaidCLI sandbox catalog so `upgrade`, `audit`, and the storefront work out of the box as a reference. For your own product, replace those values in `src/product.js`.
+The kit ships with the PaidCLI live catalog so `upgrade`, `audit`, and the storefront work out of the box as a reference. For your own product, replace those values in `src/product.js`.
 
 1. In Creem (dashboard or API), create a one-time product: price `2900` in cents for $29.00 USD, currency `USD`, tax category `digital-goods-service`, with a **licenseKey** feature with `activation_limit: 3` and `expiry: null`.
 2. Upload your built ZIP to Creem (`POST /v1/files` → upload the bytes → `POST /v1/files/{id}/confirm`), then attach it as a **file** feature on the product.
@@ -45,7 +45,7 @@ The kit ships with the PaidCLI sandbox catalog so `upgrade`, `audit`, and the st
      apiBaseUrl: 'https://api.creem.io',        // test: https://test-api.creem.io
      storeId: 'sto_YOUR_STORE',
      productId: 'prod_YOUR_PRODUCT',
-     checkoutUrl: 'https://www.creem.io/payment/prod_YOUR_PRODUCT',
+     checkoutUrl: 'https://www.creem.io/product/prod_YOUR_PRODUCT',
      // ...
    });
    ```
@@ -141,7 +141,7 @@ Upload the ZIP to Creem and confirm it, then attach the confirmed file ID to the
 
 - [Creem setup](creem-setup.md)
 - [Security and licensing model](security.md)
-- [Live storefront](https://dongming498.github.io/paidcli/)
+- [Storefront](https://paidcli.com/)
 - [Issues and support](https://github.com/dongming498/paidcli/issues)
 
 The complete kit includes additional private guides: customization, a launch playbook, and templates for terms, refunds, and privacy. PaidCLI is an independent kit and is not affiliated with or endorsed by Creem.

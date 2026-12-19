@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| 1.1.x (current: 1.1.1) | Yes |
+| 1.2.x (current: 1.2.0) | Yes |
 
 ## Reporting a vulnerability
 
@@ -37,14 +37,14 @@ Out of scope:
 
 ## Release verification
 
-The SHA-256 hash of the v1.1.1 ZIP uploaded to the Creem sandbox is listed in [CHANGELOG.md](./CHANGELOG.md). After downloading, verify it before extracting:
+The SHA-256 hash of the v1.2.0 ZIP uploaded to the Creem live product is listed in [CHANGELOG.md](./CHANGELOG.md). After downloading, verify it before extracting:
 
 ```sh
-sha256sum paidcli-kit-1.1.1.zip
+sha256sum paidcli-kit-1.2.0.zip
 ```
 
 On Windows PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\paidcli-kit-1.1.1.zip
+Get-FileHash -Algorithm SHA256 .\paidcli-kit-1.2.0.zip
 ```
