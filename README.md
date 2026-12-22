@@ -103,6 +103,7 @@ paidcli-kit/
 - **[Quickstart](./docs/quickstart.md)** — what buyers run first: verify, test, connect Creem, package, ship.
 - **[Creem setup](./docs/creem-setup.md)** — create the product and license-key feature, upload and attach the ZIP, turn on public license checks, test in sandbox, go live; includes China payout details.
 - **[Security and licensing model](./docs/security.md)** — no API key in the client, bounded offline grace, tamper limits, disabled/expired/deactivated handling, and what client-side licensing does not protect.
+- **[License Policy Sandbox](https://paidcli.com/sandbox/)** — free interactive demo: adjust device limit and offline grace, test six scenarios, and copy the resulting policy JSON. No key or network call needed.
 - **[Changelog](./CHANGELOG.md)** — release notes and archive checksums.
 - **[Terms of service](https://paidcli.com/terms.html)**, **[Refund policy](https://paidcli.com/refund.html)**, and **[Privacy](https://paidcli.com/privacy.html)**.
 - **Support:** email <1952281921@qq.com> or [open an issue](https://github.com/dongming498/paidcli/issues).

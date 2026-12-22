@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>License Policy Sandbox — PaidCLI</title>
+  <meta name="description" content="Free interactive demo for CLI and agent-tool developers: move the device limit and offline grace sliders to see what your users get under PaidCLI's license rules.">
+  <link rel="canonical" href="https://paidcli.com/sandbox/">
+  <meta name="theme-color" content="#0b0f0d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="License Policy Sandbox — PaidCLI">
+  <meta property="og:description" content="Design the license policy your users will never notice. Interactive simulation, no license key or network call needed.">
+  <meta property="og:url" content="https://paidcli.com/sandbox/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#sandbox">Skip to the sandbox</a>
+
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="PaidCLI home">
+        <img class="brand-mark" id="brand-mark" src="../assets/mark.svg" alt="" width="28" height="28">
+        <span class="brand-fallback" id="brand-fallback" hidden aria-hidden="true">P</span>
+        <span class="brand-name">PaidCLI</span>
+        <span class="brand-tag">Lab</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../">PaidCLI home</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> FREE INTERACTIVE DEMO</p>
+      <h1>Design the license policy your users will never notice.</h1>
+      <p class="lede">Adjust the device limit and the offline grace window, then click a scenario to see exactly what your CLI user gets — Pro or Free — under PaidCLI's license rules.</p>
+      <p class="sim-note"><strong>Interactive simulation.</strong> Runs entirely in your browser. No license key or network call needed.</p>
+    </section>
+
+    <main id="sandbox" class="sandbox">
+      <section class="card controls" aria-labelledby="controls-title">
+        <div class="card-head">
+          <h2 id="controls-title">Policy controls</h2>
+          <button type="button" class="ghost-btn" id="reset-policy">Reset defaults</button>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="device-limit">Device limit</label>
+            <output id="device-limit-value" for="device-limit">3 devices</output>
+          </div>
+          <input type="range" id="device-limit" name="deviceLimit" min="1" max="5" step="1" value="3">
+          <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          <p class="field-hint">How many devices one license key can activate.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="grace-days">Offline grace</label>
+            <output id="grace-days-value" for="grace-days">7 days</output>
+          </div>
+          <input type="range" id="grace-days" name="graceDays" min="1" max="14" step="1" value="7">
+          <div class="scale scale-ends" aria-hidden="true"><span>1</span><span>14 days</span></div>
+          <p class="field-hint">How long cached Pro keeps working without a network check.</p>
+        </div>
+
+        <div class="scenarios">
+          <h3 id="scenarios-title">Scenarios</h3>
+          <div class="scenario-list" id="scenario-list" role="group" aria-labelledby="scenarios-title">
+            <!-- buttons are built from LicensePolicy.SCENARIOS in app.js -->
+          </div>
+        </div>
+
+        <p class="ttl-note"><span class="ttl-key">validation TTL: 24h</span> A paid device re-checks online at most once a day.</p>
+      </section>
+
+      <section class="card terminal-card" aria-labelledby="terminal-title">
+        <div class="card-head">
+          <h2 id="terminal-title">What the user sees</h2>
+          <span class="scenario-chip" id="active-scenario">Add a 4th device</span>
+        </div>
+
+        <div class="terminal" id="terminal" data-verdict="free">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">~/yourtool — zsh</span>
+          </div>
+          <div class="terminal-body" id="terminal-lines" tabindex="0" role="group" aria-label="Simulated terminal output">
+            <div class="line cmd">$ loading simulation…</div>
+          </div>
+        </div>
+
+        <div class="verdict-panel" id="result-panel" aria-live="polite">
+          <div class="verdict-top">
+            <span class="badge is-free" id="verdict-badge">Free</span>
+            <p class="verdict-headline" id="result-headline">Loading simulation…</p>
+          </div>
+          <p class="verdict-explanation" id="result-explanation"></p>
+          <ul class="verdict-meta">
+            <li>plan <b id="meta-plan">free</b></li>
+            <li>status <b id="meta-status">none</b></li>
+            <li>exit <b id="meta-exit" class="is-fail">1</b></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <section class="card policy-card" aria-labelledby="policy-title">
+      <div class="card-head card-head-wrap">
+        <div>
+          <h2 id="policy-title">Take the policy with you</h2>
+          <p class="card-sub">The exact numbers this sandbox is simulating — copy them into your own config.</p>
+        </div>
+        <button type="button" class="btn btn-lime" id="copy-policy">Copy policy JSON</button>
+      </div>
+      <pre class="policy-json" id="policy-json" tabindex="0" aria-label="Policy JSON">{}</pre>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-body">
+        <h2 id="cta-title">The rules above are already implemented in PaidCLI Starter Kit.</h2>
+        <ul class="cta-features">
+          <li>Creem checkout</li>
+          <li>License activation for up to 3 devices (configurable)</li>
+          <li>Bounded offline grace</li>
+          <li>Disabled, expired and deactivated checks</li>
+          <li>Storefront + 37 tests</li>
+        </ul>
+      </div>
+      <div class="cta-side">
+        <p class="price">$29 <span>one-time</span></p>
+        <a class="btn btn-lime btn-lg" href="https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz">Get PaidCLI — $29</a>
+        <a class="btn btn-ghost btn-lg" href="https://paidcli.com/">See PaidCLI</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Independent project. Not affiliated with or endorsed by Creem.</p>
+      <p>Interactive simulation for illustration; the kit ships the real implementation.</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">This demo needs JavaScript: the policy engine and the terminal output run entirely in your browser.</p>
+  </noscript>
+
+  <script src="./logic/policy.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
