@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c09">
+  <title>Designing a license policy for CLI tools — device limits, offline grace &amp; tamper checks | PaidCLI Lab</title>
+  <meta name="description" content="A practical guide to designing a license policy for CLI and agent tools: device limits, bounded offline grace, cache integrity, revocation, and a test matrix you can actually run.">
+  <link rel="canonical" href="https://paidcli.com/guides/license-policy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PaidCLI Lab">
+  <meta property="og:title" content="Designing a license policy for CLI tools">
+  <meta property="og:description" content="Device limits, bounded offline grace, tamper checks, and a policy you can test in your browser.">
+  <meta property="og:url" content="https://paidcli.com/guides/license-policy.html">
+  <meta property="og:image" content="https://paidcli.com/assets/og-sandbox.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your CLI has a license policy. Even if you never wrote it down.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Designing a license policy for CLI tools">
+  <meta name="twitter:description" content="Device limits, bounded offline grace, tamper checks, and a testable policy.">
+  <meta name="twitter:image" content="https://paidcli.com/assets/og-sandbox.png">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./guides.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Designing a license policy for CLI tools","description":"Device limits, bounded offline grace, cache integrity, revocation, and a test matrix for CLI licensing.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"PaidCLI Lab"},"publisher":{"@type":"Organization","name":"PaidCLI Lab"},"mainEntityOfPage":"https://paidcli.com/guides/license-policy.html"}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://paidcli.com/" aria-label="PaidCLI home"><span class="mark" aria-hidden="true">&gt;_</span><span class="brand-name">PaidCLI</span><span class="brand-slash" aria-hidden="true">/</span><span class="brand-lab">Lab</span></a>
+      <nav class="nav" aria-label="Site"><a href="../sandbox/">Sandbox</a><a href="../grader/">Grader</a><a href="../">PaidCLI ↗</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap article-hero">
+      <span class="kicker">PaidCLI Lab · Field guide · 7 min read</span>
+      <h1>Designing a license policy for CLI tools: <em>device limits, offline grace, and tamper checks.</em></h1>
+      <p class="dek">If you charge for a command-line or agent tool, your users will eventually hit every edge of your license rules: a second laptop, a long flight, a cache file they edited “just to see what happens.” Here is a practical way to decide those rules before they decide your support inbox.</p>
+      <div class="byline"><span>Published 2026-12-22</span><span>PaidCLI Lab</span><span>Interactive companion: paidcli.com/sandbox</span></div>
+    </div>
+
+    <div class="wrap article-grid">
+      <article>
+        <h2 id="why"><span class="n">01</span>Why a license policy is product design</h2>
+        <p>“Pro” is not a single switch. For a CLI, Pro usually means the local tool can prove, right now, that this install is entitled to paid features. That proof has a few moving parts: where the entitlement came from, how long it is trusted without a network, how many machines may use it, and what happens when the answer changes.</p>
+        <p>You do not need a complicated system. You do need an explicit answer for the three questions your users will test first:</p>
+        <ul>
+          <li><strong>How many machines can run Pro?</strong> And how do I move to a new laptop without emailing support?</li>
+          <li><strong>How long does it work offline?</strong> Is day 5 inside the window? What about day 10?</li>
+          <li><strong>What happens if the local cache is edited or the key is disabled?</strong></li>
+        </ul>
+        <p>A policy that has no obvious answer for those cases gets discovered at the worst time — in a support thread or a launch-day reply. The goal is not to be hostile to buyers. It is to be predictable and to make the honest path the easiest path.</p>
+
+        <h2 id="knobs"><span class="n">02</span>The four knobs</h2>
+        <p>Most commercial CLI licenses can be described with four parameters. Keep them in one small, readable object so your documentation, checkout copy, and tests all describe the same behavior.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Knob</th><th>What it controls</th><th>A sane starting point</th><th>What can go wrong</th></tr></thead>
+            <tbody>
+              <tr><td>Device limit</td><td>Active machines that may hold an entitlement at the same time.</td><td>3 devices</td><td>Too low → constant “I got a new laptop” tickets. Too high → one key shared by a whole team.</td></tr>
+              <tr><td>Offline grace</td><td>How long a previously verified install keeps working without reaching your license service.</td><td>7 days</td><td>Too short → breaks for travelers and locked-down networks. Too long → revocation feels ignored.</td></tr>
+              <tr><td>Validation TTL</td><td>How often a paid device re-checks online while connected.</td><td>24 hours</td><td>Shorter than the grace window keeps cached proofs fresh; longer can delay noticing a disabled key.</td></tr>
+              <tr><td>Revocation rule</td><td>What a local install does when the service says the license is gone or disabled.</td><td>Clear cached Pro and lock paid features</td><td>Trusting stale Pro after a clear “no” from the server makes disabling meaningless.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>Try the trade-offs in your browser.</strong> The free <a href="https://paidcli.com/sandbox/">License Policy Sandbox</a> lets you move device limit and offline grace, click six scenarios, and copy the resulting policy JSON. It is a simulation — no signup, no key, no network call.</div>
+
+        <h2 id="devices"><span class="n">03</span>Device limits without punishing laptop upgrades</h2>
+        <p>A device limit is a cap on active installations, not a ban on owning more hardware. The important distinction is between an <em>activation</em> and a <em>device</em>: a user who replaces a laptop should deactivate the old installation so its slot is freed for the new one. A user who simply installs a fourth copy at a limit of three should be told plainly that the limit is reached.</p>
+        <p>Two rules make this understandable:</p>
+        <ol>
+          <li><strong>Replacement is explicit and self-serve.</strong> Give the old machine a label, let the user deactivate it, then activate the replacement. Do not make them find a support email to change computers.</li>
+          <li><strong>A blocked activation is not an error state to hide.</strong> Say “3-device limit reached” and show how to free a slot. A clear refusal is better than a mysterious failure later in a command.</li>
+        </ol>
+        <p>What counts as a device? For a CLI, a stable machine/installation identifier plus a human label is usually enough. Avoid collecting more hardware identity than you need. If your license service returns a clear <code>active</code>, <code>active-offline</code>, or <code>none</code> state, your CLI can render a consistent verdict in terminal output and exit codes.</p>
+
+        <h2 id="grace"><span class="n">04</span>Offline grace: a bounded promise</h2>
+        <p>Developers work on trains, planes, and locked-down CI-like networks. A license that fails the instant it cannot reach a server feels punitive. A license that works forever offline cannot be revoked. The middle path is a <strong>bounded grace window</strong> built on the last successful verification.</p>
+        <p>With a 7-day grace window and a 24-hour validation TTL:</p>
+        <ul>
+          <li>When online, the CLI validates at most once a day and caches the verified entitlement.</li>
+          <li>When the network is unavailable, a cached Pro entitlement keeps working while the time since its last verification is within the grace window. For example: day 5 offline with 7-day grace is still Pro, in an <code>active-offline</code> state.</li>
+          <li>Once the grace window has passed, paid features stop until the CLI can verify again. Day 10 offline with 7-day grace is <strong>Free</strong>, not Pro.</li>
+        </ul>
+        <p>Why have both a TTL and a grace window? They answer different questions. The TTL decides how stale the proof can get while online so revocation is noticed promptly. The grace window bounds how long the CLI trusts the last proof when the network is gone. Keeping TTL shorter than grace avoids a confusing situation where a cached proof is already past its refresh time before the offline window begins.</p>
+
+        <h2 id="tamper"><span class="n">05</span>Tamper checks: cached is not automatically trusted</h2>
+        <p>Once a CLI writes a license file to disk, a curious user can open it. That is expected. The policy question is what the CLI does when the file no longer matches what was issued. A local cache should be treated as a <strong>claim to verify</strong>, not a blank check.</p>
+        <p>At minimum, protect the cached record so edits are detectable: an authenticated integrity check (for example, a signed payload or a keyed digest held by your license service) and a consistent schema for expiry, device identity, and plan. If the integrity check fails, fail closed for paid features. Do not let an edited cache extend the offline grace or turn Free into Pro.</p>
+        <p>This is not about making tampering impossible on a machine the user controls — that is generally a losing battle. It is about making sure a corrupted or casually edited cache produces a clear “integrity check failed; Pro rejected” result instead of a silent bypass.</p>
+
+        <h2 id="revocation"><span class="n">06</span>Disabled, expired, and deactivated are different</h2>
+        <p>“The license is no longer valid” is too vague to build good UX on. Distinguish at least these states in your own model:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>State</th><th>Meaning</th><th>What the CLI should do</th></tr></thead>
+            <tbody>
+              <tr><td>active</td><td>The license is valid and verified online for this device.</td><td>Unlock paid features; refresh the local cache.</td></tr>
+              <tr><td>active-offline</td><td>The last verified entitlement is still inside its offline grace window.</td><td>Keep Pro available, but tell the user the cache is offline and when grace ends.</td></tr>
+              <tr><td>expired</td><td>The grace window elapsed without a successful refresh.</td><td>Return to Free for paid features; keep recovery straightforward.</td></tr>
+              <tr><td>disabled / revoked</td><td>The server says this license is no longer allowed.</td><td>Clear cached Pro on validation and stop granting paid features — even if the old file had not yet expired.</td></tr>
+              <tr><td>deactivated</td><td>This device’s activation slot was released (for example, during a laptop swap).</td><td>Stop treating this installation as the active licensed device; other devices may still be active.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A failed cache integrity check is another distinct outcome. Keeping these states separate makes terminal output more useful and makes your tests much easier to reason about.</p>
+
+        <h2 id="json"><span class="n">07</span>A small policy object</h2>
+        <p>Here is the policy used by the sandbox. It is deliberately small: enough to make the trade-offs concrete, with no hidden enterprise tiers.</p>
+        <pre><code>{
+  "deviceLimit": 3,
+  "graceDays": 7,
+  "validationTtlHours": 24
+}</code></pre>
+        <p>Read it as one sentence: <em>up to three active devices; each checks in online at most once a day; a previously verified install keeps working for up to seven days without a successful network check.</em> Pick different numbers if your product needs them — but write them down, put them somewhere your CLI and your storefront docs both reference, and test the boundaries.</p>
+
+        <h2 id="matrix"><span class="n">08</span>A test matrix you can actually run</h2>
+        <p>Policy bugs hide at boundaries: exactly at the limit, on the last day of grace, or when the server gives an unexpected answer. These are the scenarios worth automating before you charge anyone.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Scenario</th><th>Policy</th><th>Expected result</th></tr></thead>
+            <tbody>
+              <tr><td>Add a 4th device while 3 are active</td><td>limit 3</td><td><strong>Blocked</strong> — Free; limit reached.</td></tr>
+              <tr><td>Same move after raising limit to 4</td><td>limit 4</td><td><strong>Allowed</strong> — Pro, active; the 4th device is activated.</td></tr>
+              <tr><td>Offline on day 5 after a valid check</td><td>grace 7 days</td><td><strong>Pro — active-offline</strong>, still within grace.</td></tr>
+              <tr><td>Same day 5 after shrinking grace to 4 days</td><td>grace 4 days</td><td><strong>Free</strong> — grace expired on day 4.</td></tr>
+              <tr><td>Offline on day 10</td><td>grace 7 days</td><td><strong>Free</strong> — grace ended after day 7.</td></tr>
+              <tr><td>Edit the cached license file to extend grace</td><td>any</td><td><strong>Rejected</strong> — integrity check fails; no Pro.</td></tr>
+              <tr><td>Server reports the license as disabled</td><td>any</td><td><strong>Free</strong> — cached Pro is cleared on validation.</td></tr>
+              <tr><td>Replace a laptop: deactivate old, then activate new</td><td>limit 3</td><td><strong>Pro</strong> — the freed slot is reused; still 3 active.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Run the matrix in tests, not by hand in production. A local mock of the license endpoints lets you exercise activation limits, stale caches, tampered files, disabled keys, expired licences, and wrong-product responses without touching live data.</p>
+
+        <h2 id="ship"><span class="n">09</span>When you need the real thing</h2>
+        <p>The sandbox on this site is an <strong>interactive simulation</strong>: it runs entirely in your browser and never validates a real key or calls a license server. It exists so you can feel the policy trade-offs before you build or buy them.</p>
+        <p><strong>PaidCLI Starter Kit</strong> is the implementation: Creem checkout, license activation and validation, configurable device limits, bounded offline grace, disabled/expired/deactivated checks, a storefront, and a 37-test suite that runs offline against a local Creem mock. It is <strong>$29 one time</strong>, and you can read exactly what is included on <a href="../">paidcli.com</a>.</p>
+        <p>If you are still checking whether your CLI itself is ready to charge for, the free <a href="../grader/">CLI Launch Readiness Grader</a> walks through ten launch basics in about a minute. It is a self-assessment, not the real audit — but it is a useful mirror before launch day.</p>
+
+        <div class="cta-band">
+          <span class="kicker">Try it in 60 seconds</span>
+          <h2>Run the policy. <em>Then ship it.</em></h2>
+          <p>Drag the device limit and offline grace, click a scenario, and copy the JSON — free, no signup, nothing leaves your browser.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://paidcli.com/sandbox/">Open the License Policy Sandbox <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz">Get PaidCLI — $29 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#why">01 · Why it is product design</a>
+        <a href="#knobs">02 · The four knobs</a>
+        <a href="#devices">03 · Device limits &amp; laptop upgrades</a>
+        <a href="#grace">04 · Offline grace</a>
+        <a href="#tamper">05 · Tamper checks</a>
+        <a href="#revocation">06 · Revocation &amp; distinct states</a>
+        <a href="#json">07 · A small policy object</a>
+        <a href="#matrix">08 · A test matrix</a>
+        <a href="#ship">09 · When you need the real thing</a>
+        <a class="toc-cta" href="https://paidcli.com/sandbox/">Try the free sandbox →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>Independent project · Not affiliated with or endorsed by Creem.<br>This guide is explanatory; the sandbox is a simulation, and the kit contains the implementation. Made with AI assistance.</div>
+      <div class="footer-links"><a href="../">paidcli.com</a><a href="../sandbox/">Sandbox</a><a href="../grader/">Grader</a><a href="../guides/license-policy.html">Guide</a></div>
+    </div>
+  </footer>
+</body>
+</html>

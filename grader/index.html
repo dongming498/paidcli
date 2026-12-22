@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c09">
+  <title>CLI Launch Readiness Grader — PaidCLI Lab</title>
+  <meta name="description" content="Free 10-question CLI launch readiness self-assessment. Get a score, a grade, and the fixes that matter before you charge for your CLI or agent tool. No signup, nothing leaves your browser.">
+  <link rel="canonical" href="https://paidcli.com/grader/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaidCLI Lab">
+  <meta property="og:title" content="CLI Launch Readiness Grader — PaidCLI Lab">
+  <meta property="og:description" content="Would your CLI survive launch day? A free 10-question self-assessment: get a readiness score, a grade, and the fixes that matter before you charge for your tool.">
+  <meta property="og:url" content="https://paidcli.com/grader/">
+  <meta property="og:image" content="https://paidcli.com/assets/og-grader.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Would your CLI survive launch day? Free CLI Launch Readiness Grader at paidcli.com/grader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CLI Launch Readiness Grader — PaidCLI Lab">
+  <meta name="twitter:description" content="Would your CLI survive launch day? Score 10 launch checks and get the fixes that matter. Free, no signup.">
+  <meta name="twitter:image" content="https://paidcli.com/assets/og-grader.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f56a'/%3E%3Ctext x='11' y='44' font-family='monospace' font-size='38' font-weight='700' fill='%230b0f0d'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#grader">Skip to the grader</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://paidcli.com/" aria-label="PaidCLI home">
+        <span class="mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">PaidCLI</span>
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-lab">Lab</span>
+      </a>
+      <span class="header-tag">FREE SELF-ASSESSMENT</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> SHIP CHECK · 10 QUESTIONS</span>
+        <h1 id="page-title">Would your CLI <em>survive launch day?</em></h1>
+        <p class="lede">Answer ten yes/no questions. Get a readiness score, a grade, and the fixes that matter before you charge for your tool. <strong>No signup. No email. Browser only.</strong></p>
+      </div>
+      <div class="hero-facts" aria-label="How it works">
+        <div class="fact"><span class="fact-k">10</span><span class="fact-v">launch checks</span></div>
+        <div class="fact"><span class="fact-k">60s</span><span class="fact-v">to an honest score</span></div>
+        <div class="fact"><span class="fact-k">0</span><span class="fact-v">data sent anywhere</span></div>
+      </div>
+    </section>
+
+    <section class="grader wrap" id="grader" aria-label="CLI launch readiness grader">
+      <div class="quiz-col">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">01 / THE CHECKLIST</span>
+            <h2>Your CLI, checked honestly.</h2>
+          </div>
+          <div class="quiz-actions">
+            <button type="button" class="text-btn" id="resetSample">Reset sample</button>
+            <span class="action-sep" aria-hidden="true">/</span>
+            <button type="button" class="text-btn" id="clearAll">Clear all</button>
+          </div>
+        </div>
+        <div id="checklist" class="checklist" role="group" aria-label="Ten CLI launch readiness checks"></div>
+        <p class="quiz-hint"><span class="kbd">Space</span> toggles a check when focused. Your answers stay in this tab.</p>
+      </div>
+
+      <aside class="score-col" aria-label="Readiness score and priority fixes">
+        <div class="score-card" id="scoreCard" data-grade="C" aria-live="polite">
+          <div class="score-top">
+            <span class="mono-label">READINESS SCORE</span>
+            <span class="grade-pill" id="gradePill">GRADE C</span>
+          </div>
+          <div class="score-main"><span id="scoreNum">60</span><span class="score-den">/100</span></div>
+          <div class="bar" role="img" aria-label="Readiness progress" id="scoreBar"><span id="barFill"></span></div>
+          <div class="score-meta"><span id="countText">6 / 10 checks</span><span id="percentText">60%</span></div>
+          <h2 id="scoreHeadline">Promising. The basics still leak.</h2>
+          <p class="score-summary" id="scoreSummary">4 fixes stand between you and a cleaner launch.</p>
+          <button type="button" class="copy-btn" id="copyBtn"><span id="copyLabel">Copy my action list</span><span aria-hidden="true">→</span></button>
+          <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="fix-card">
+          <div class="fix-head"><span class="mono-label">PRIORITY FIXES</span><span class="fix-count" id="fixCount">04 OPEN</span></div>
+          <ol class="fix-list" id="fixList"></ol>
+          <p class="fix-empty" id="fixEmpty" hidden>No launch blockers. Time to show it to buyers.</p>
+        </div>
+
+        <div class="disclosure">
+          <span class="info-dot" aria-hidden="true">i</span>
+          <p><strong>This is a self-assessment, not the actual CLI audit.</strong> The real 10-check audit ships in PaidCLI Starter Kit — $29 one time.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="next-step wrap" aria-labelledby="next-title">
+      <div class="next-copy">
+        <span class="mono-label">02 / NEXT STEP</span>
+        <h2 id="next-title">Turn the list into a <em>shippable CLI.</em></h2>
+        <p>PaidCLI Starter Kit wires Creem checkout, license activation, device limits, offline grace, and a storefront into your CLI. Then run the real 10-check audit with Pro unlocked.</p>
+        <div class="next-actions">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_3VlNM39O22SjZfMULZmWKz">Get PaidCLI — $29 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://paidcli.com/sandbox/">Try the License Policy Sandbox <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="terminal-mini" aria-hidden="true">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/your-cli — paidcli</span></div>
+        <pre><span class="t-p">$</span> paidcli audit .
+<span class="t-m">Readiness</span>  <span class="t-l">100/100</span>  <span class="t-m">Grade A</span>
+<span class="t-l">PASS</span>  README covers install and usage
+<span class="t-l">PASS</span>  LICENSE file is present
+<span class="t-l">PASS</span>  Package metadata is complete
+<span class="t-m">...</span>
+No launch blockers found.</pre>
+      </div>
+    </section>
+
+    <section class="footer-cta wrap" aria-label="About this grader">
+      <div class="footer-copy">
+        <p><strong>Honest by design.</strong> This grader is a self-assessment — it does not inspect your repo, run your CLI, or send your answers anywhere. The real 10-check audit ships in PaidCLI Starter Kit ($29 one time). No signup. No email. No fake customer counts.</p>
+        <p class="footer-links"><a href="https://paidcli.com/">paidcli.com</a><span aria-hidden="true">·</span><a href="https://paidcli.com/sandbox/">License Policy Sandbox</a><span aria-hidden="true">·</span><span>Made with AI assistance</span></p>
+      </div>
+      <div class="footer-mark" aria-hidden="true"><span class="mark">&gt;_</span><span>PaidCLI / Lab</span></div>
+    </section>
+  </main>
+
+  <script src="./logic/grader.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
