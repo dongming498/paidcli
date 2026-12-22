@@ -106,6 +106,8 @@ paidcli-kit/
 - **[License Policy Sandbox](https://paidcli.com/sandbox/)** — free interactive demo: adjust device limit and offline grace, test six scenarios, and copy the resulting policy JSON. No key or network call needed.
 - **[CLI Launch Readiness Grader](https://paidcli.com/grader/)** — free 10-question self-assessment: score your CLI's launch basics, get a grade and priority fixes, copy the action list. Browser only; nothing leaves the page.
 - **[Designing a license policy for CLI tools](https://paidcli.com/guides/license-policy.html)** — practical guide to device limits, bounded offline grace, tamper checks, revocation states, and a test matrix.
+- **[All free tools](https://paidcli.com/tools/)** — one hub page for the sandbox, grader, and guide; shareable as a link-in-bio page.
+- **[Printable CLI Launch Readiness Checklist (PDF)](https://paidcli.com/assets/cli-launch-readiness-checklist.pdf)** — two-page A4 checklist with all ten checks, grade bands, and space for priority fixes; downloadable from the grader and guide.
 - **[Changelog](./CHANGELOG.md)** — release notes and archive checksums.
 - **[Terms of service](https://paidcli.com/terms.html)**, **[Refund policy](https://paidcli.com/refund.html)**, and **[Privacy](https://paidcli.com/privacy.html)**.
 - **Support:** email <1952281921@qq.com> or [open an issue](https://github.com/dongming498/paidcli/issues).

@@ -109,6 +109,10 @@ button{font:inherit;color:inherit}
 .copy-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .copy-btn span:last-child{font-family:var(--mono);font-size:26px;line-height:1;font-weight:400}
 .copy-btn.is-copied{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.download-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:8px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:rgba(13,21,16,.65);color:var(--muted);font-weight:500;font-size:13.5px;letter-spacing:-.005em;text-decoration:none;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.download-btn:hover{color:var(--lime);border-color:rgba(200,245,106,.5);background:rgba(200,245,106,.05)}
+.download-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.download-btn span:last-child{font-family:var(--mono);font-size:20px;line-height:1}
 .copy-feedback{margin:8px 0 0;min-height:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--lime)}
 .copy-feedback.is-error{color:var(--yellow)}
 
