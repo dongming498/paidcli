@@ -395,6 +395,19 @@ button {
   background: rgba(200, 245, 106, 0.05);
 }
 
+.btn-sandbox {
+  background: rgba(200, 245, 106, 0.04);
+  color: var(--lime);
+  border-color: rgba(200, 245, 106, 0.5);
+}
+
+.btn-sandbox:hover {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: var(--lime);
+  box-shadow: 0 10px 26px rgba(200, 245, 106, 0.18);
+}
+
 .btn-dark {
   background: var(--ink);
   color: var(--dark-text);
