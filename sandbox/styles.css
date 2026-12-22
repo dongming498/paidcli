@@ -860,6 +860,50 @@ input[type="range"]:focus-visible {
   margin: 0 0 4px;
 }
 
+.pack-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: rgba(13, 21, 16, 0.55);
+}
+
+.pack-nudge > div {
+  max-width: 720px;
+}
+
+.pack-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.pack-nudge h2 {
+  margin: 5px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.2;
+}
+
+.pack-nudge p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pack-nudge .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .noscript-note {
   max-width: 1120px;
   margin: 0 auto;
@@ -877,6 +921,17 @@ input[type="range"]:focus-visible {
   .sandbox,
   .cta {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pack-nudge {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .pack-nudge .btn {
+    white-space: normal;
+    text-align: center;
   }
 
   .card {
