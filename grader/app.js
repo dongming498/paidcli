@@ -3,7 +3,17 @@
   var G = window.PaidCLIGrader;
   if (!G) return;
 
-  var state = new Set(G.DEFAULT_CHECKED);
+  function stateFromUrl() {
+    var r = new URLSearchParams(window.location.search).get('r');
+    if (r && /^[01]{10}$/.test(r)) {
+      var decoded = new Set();
+      G.CHECKS.forEach(function (check, i) { if (r.charAt(i) === '1') decoded.add(check.id); });
+      return decoded;
+    }
+    return new Set(G.DEFAULT_CHECKED);
+  }
+
+  var state = stateFromUrl();
   var checklist = document.getElementById('checklist');
   var scoreCard = document.getElementById('scoreCard');
   var scoreNum = document.getElementById('scoreNum');
@@ -22,10 +32,15 @@
   var fixEmpty = document.getElementById('fixEmpty');
   var resetBtn = document.getElementById('resetSample');
   var clearBtn = document.getElementById('clearAll');
+  var shareLinkBtn = document.getElementById('shareLinkBtn');
+  var shareLinkLabel = document.getElementById('shareLinkLabel');
+  var shareXBtn = document.getElementById('shareXBtn');
+  var shareFeedback = document.getElementById('shareFeedback');
 
   var inputs = new Map();
   var cards = new Map();
   var copyTimer = null;
+  var shareTimer = null;
 
   function buildChecklist() {
     G.CHECKS.forEach(function (check, idx) {
@@ -98,8 +113,51 @@
     copyFeedback.textContent = '';
   }
 
-  function render() {
+  function bits() {
+    return G.CHECKS.map(function (check) { return state.has(check.id) ? '1' : '0'; }).join('');
+  }
+
+  function shareUrl(result) {
+    var r = result || G.evaluate(state);
+    return 'https://paidcli.com/grader/score/' + r.score + '/?r=' + bits();
+  }
+
+  function syncUrl() {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('r', bits());
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  function trackGoat(name, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: name, title: title, event: true });
+      }
+    } catch (e) {}
+  }
+
+  function clearShareFeedback() {
+    if (shareTimer) { clearTimeout(shareTimer); shareTimer = null; }
+    if (shareLinkBtn) shareLinkBtn.classList.remove('is-copied');
+    if (shareLinkLabel) shareLinkLabel.textContent = 'Copy result link';
+    if (shareFeedback) {
+      shareFeedback.classList.remove('is-error');
+      shareFeedback.textContent = '';
+    }
+  }
+
+  function updateShare(result) {
+    if (!shareXBtn) return;
+    var text = 'I scored ' + result.score + '/100 (Grade ' + result.grade + ') on the CLI Launch Readiness Grader. How launch-ready is your CLI?';
+    shareXBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(shareUrl(result));
+  }
+
+  function render(sync) {
     var result = G.evaluate(state);
+    if (sync !== false) syncUrl();
+    updateShare(result);
 
     scoreNum.textContent = String(result.score);
     gradePill.textContent = 'GRADE ' + result.grade;
@@ -151,6 +209,7 @@
     });
 
     clearCopyFeedback();
+    clearShareFeedback();
   }
 
   function fallbackCopy(text) {
@@ -177,6 +236,7 @@
         copyLabel.textContent = 'Copied ✓';
         copyFeedback.classList.remove('is-error');
         copyFeedback.textContent = 'Action list copied to clipboard.';
+        trackGoat('copy-action-list', 'Copied Grader action list');
         if (copyTimer) clearTimeout(copyTimer);
         copyTimer = setTimeout(clearCopyFeedback, 2200);
       } else {
@@ -196,7 +256,35 @@
     }
   }
 
+  function copyResultLink() {
+    var text = shareUrl(G.evaluate(state));
+    var done = function (ok) {
+      if (ok) {
+        shareLinkBtn.classList.add('is-copied');
+        shareLinkLabel.textContent = 'Link copied ✓';
+        shareFeedback.classList.remove('is-error');
+        shareFeedback.textContent = 'Result link copied — share it so others can take the grader.';
+        trackGoat('share-result-copy', 'Copied Grader result link');
+        if (shareTimer) clearTimeout(shareTimer);
+        shareTimer = setTimeout(clearShareFeedback, 2200);
+      } else {
+        shareFeedback.classList.add('is-error');
+        shareFeedback.textContent = 'Clipboard unavailable — copy the address bar URL instead.';
+      }
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    } catch (e) {
+      done(fallbackCopy(text));
+    }
+  }
+
   copyBtn.addEventListener('click', copyActionList);
+  if (shareLinkBtn) shareLinkBtn.addEventListener('click', copyResultLink);
   resetBtn.addEventListener('click', function () {
     state = new Set(G.DEFAULT_CHECKED);
     render();
@@ -207,5 +295,5 @@
   });
 
   buildChecklist();
-  render();
+  render(false);
 })();

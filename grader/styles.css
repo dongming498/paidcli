@@ -113,6 +113,12 @@ button{font:inherit;color:inherit}
 .download-btn:hover{color:var(--lime);border-color:rgba(200,245,106,.5);background:rgba(200,245,106,.05)}
 .download-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .download-btn span:last-child{font-family:var(--mono);font-size:20px;line-height:1}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.share-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,21,16,.5);color:var(--muted);font-weight:500;font-size:12.5px;letter-spacing:-.005em;line-height:1.25;text-decoration:none;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.share-btn:hover{color:var(--lime);border-color:rgba(200,245,106,.5);background:rgba(200,245,106,.05)}
+.share-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.share-btn span:last-child{font-family:var(--mono);font-size:17px;line-height:1}
+.share-btn.is-copied{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .copy-feedback{margin:8px 0 0;min-height:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--lime)}
 .copy-feedback.is-error{color:var(--yellow)}
 

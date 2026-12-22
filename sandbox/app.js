@@ -204,6 +204,9 @@
     if (!buttons[id]) {
       return;
     }
+    if (state.scenarioId !== id) {
+      trackEvent('sandbox-scenario-' + id, 'Sandbox scenario: ' + id);
+    }
     state.scenarioId = id;
     render();
   }
@@ -359,11 +362,20 @@
     copyText(text, function (ok) {
       if (ok) {
         setCopyState('Copied ✓', 'Policy JSON copied to clipboard.', 'is-ok', 'is-copied', 1600);
+        trackEvent('copy-policy-json', 'Sandbox: Copied policy JSON');
         return;
       }
       selectJsonText();
       setCopyState('Copy failed — select the text above', 'Copy failed — select the text above and press Ctrl/Cmd+C.', 'is-fail', null, 2600);
     });
+  }
+
+  function trackEvent(name, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: name, title: title, event: true });
+      }
+    } catch (e) {}
   }
 
   /* ---------- wiring ---------- */
